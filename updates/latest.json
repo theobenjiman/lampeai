@@ -1,21 +1,16 @@
 {
-  "version": "0.9.25",
+  "version": "0.9.26",
   "electron": "33.2.1",
-  "notes": "Mises \u00e0 jour et t\u00e9l\u00e9chargement depuis lampeai.app.",
+  "notes": "Thèmes à partir de vos images (JPG, PNG, WEBP, GIF, TIFF, HEIC…), par bouton ou glisser-déposer.",
   "date": "2026-12-20",
   "full": {
-    "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.25/Lampe-Setup.exe",
-    "size": 147701575,
-    "sha256": "1a6d366e2b309eaefd58b38661c8f755e919f78b685548879b08c9f9dffb6970"
+    "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.26/Lampe-Setup.exe",
+    "size": 148128829,
+    "sha256": "406f5e5fcfd4c8074129e3fda73bf8b46216e0ef08b2e8670f741b7488f4d3c3"
   },
   "patch": {
-    "url": "Lampe-MiseAJour-0.9.25.exe",
-    "size": 14691123,
-    "sha256": "0f463e657c0a5c5aedb9b22810e915508920e8770b40e634e6ee7c4596ded58e"
-  },
-  "mac": {
-    "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.25/Lampe-mac.zip",
-    "size": 249154765,
-    "sha256": "863268b4fdbb64bcc34cc187dc00df43bfd8ea74b8bf4625df92d1e0e4ea6417"
+    "url": "Lampe-MiseAJour-0.9.26.exe",
+    "size": 15150315,
+    "sha256": "f7c0af5ed9e295c8cb9350685260d3c4e89647d72242894543c308407b7718cd"
   }
 }
