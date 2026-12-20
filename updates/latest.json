@@ -1,7 +1,7 @@
 {
   "version": "0.9.25",
   "electron": "33.2.1",
-  "notes": "Mises à jour et téléchargement depuis lampeai.app.",
+  "notes": "Mises \u00e0 jour et t\u00e9l\u00e9chargement depuis lampeai.app.",
   "date": "2026-12-20",
   "full": {
     "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.25/Lampe-Setup.exe",
@@ -12,5 +12,10 @@
     "url": "Lampe-MiseAJour-0.9.25.exe",
     "size": 14691123,
     "sha256": "0f463e657c0a5c5aedb9b22810e915508920e8770b40e634e6ee7c4596ded58e"
+  },
+  "mac": {
+    "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.25/Lampe-mac.zip",
+    "size": 249154765,
+    "sha256": "863268b4fdbb64bcc34cc187dc00df43bfd8ea74b8bf4625df92d1e0e4ea6417"
   }
 }

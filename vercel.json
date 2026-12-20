@@ -1,11 +1,44 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/telecharger", "destination": "https://github.com/theobenjiman/lampeai/releases/latest/download/Lampe-Setup.exe", "permanent": false },
-    { "source": "/download", "destination": "/telecharger", "permanent": false }
+    {
+      "source": "/telecharger",
+      "destination": "https://github.com/theobenjiman/lampeai/releases/latest/download/Lampe-Setup.exe",
+      "permanent": false
+    },
+    {
+      "source": "/telecharger-mac",
+      "destination": "https://github.com/theobenjiman/lampeai/releases/latest/download/Lampe-mac.zip",
+      "permanent": false
+    },
+    {
+      "source": "/download",
+      "destination": "/telecharger",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/updates/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-cache, max-age=0" }, { "key": "Access-Control-Allow-Origin", "value": "*" }] },
-    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+    {
+      "source": "/updates/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, max-age=0"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
   ]
 }
