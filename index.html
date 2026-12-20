@@ -28,6 +28,20 @@ details[open] .plus{transform:rotate(45deg)}
 .live-h{background:url(/img/paques-bg.jpg) center / cover}
 .live-v{background:url(/img/paques-bg.jpg) 22% center / cover}
 </style>
+<style>
+html,body{overflow-x:clip}
+.demo-thumb{position:relative;display:block;width:100%;max-width:1100px;margin:0 auto 40px;padding:0;border:0;border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 24px 60px rgba(37,28,19,.16);background:#e3f0eb;flex-basis:100%}
+.demo-thumb img{display:block;width:100%;height:auto}
+.demo-thumb .thumb-v{display:none}
+.demo-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:#F2C14E;color:#251C13;font-size:36px;display:flex;align-items:center;justify-content:center;padding-left:6px;box-shadow:0 10px 30px rgba(37,28,19,.25);transition:transform .2s}
+.demo-thumb:hover .demo-play{transform:translate(-50%,-50%) scale(1.06)}
+.demo-cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(37,28,19,.78);color:#fdf9ee;font:600 15px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.demo-overlay{position:fixed;inset:0;z-index:1000;background:rgba(20,16,11,.88);display:flex;align-items:center;justify-content:center;padding:24px}
+.demo-overlay[hidden]{display:none}
+.demo-overlay video{max-width:min(1280px,100%);max-height:calc(100vh - 80px);border-radius:14px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.demo-close{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fdf9ee;color:#251C13;font-size:26px;line-height:1;cursor:pointer}
+@media (max-width:767px){.demo-thumb{max-width:420px}.demo-thumb .thumb-h{display:none}.demo-thumb .thumb-v{display:block}.demo-overlay{padding:0}.demo-overlay video{max-height:100vh;height:100vh;width:auto;border-radius:0}}
+</style>
 </head>
 <body>
 <div style="font-family:Inter,system-ui,sans-serif;color:#251C13;min-height:100vh" class="space">
@@ -54,7 +68,7 @@ details[open] .plus{transform:rotate(45deg)}
     <a href="/telecharger" class="dl dl-win" style="background:#F2C14E;color:#251C13;border:1px solid #F2C14E;padding:16px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger pour Windows</a>
     <a href="/telecharger-mac" class="dl dl-mac" style="background:#fff;color:#251C13;border:1px solid rgba(176,125,10,.4);padding:16px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger pour Mac</a>
   </div>
-  <p style="margin:14px 0 0;font-size:14px;color:#6c665b">Gratuit · Windows 10 et 11 · Mac Apple M1–M4 et Intel (macOS 11+) · <a href="#comment" style="color:#8A6100">Comment ça marche</a></p>
+  <p style="margin:14px 0 0;font-size:14px;color:#6c665b">Gratuit · Windows 10 et 11 · Mac Apple M1–M4 et Intel (macOS 11+) · <a href="#comment" class="js-demo" style="color:#8A6100;font-weight:600">▶ Comment ça marche (1 min)</a></p>
 
   <!-- Real app window + projector -->
   <div style="position:relative;margin:64px auto 0;max-width:1100px;padding-bottom:90px;text-align:left">
@@ -108,6 +122,10 @@ details[open] .plus{transform:rotate(45deg)}
 
 <!-- FEATURE: PREACH -->
 <section id="comment" style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;gap:48px;align-items:center;flex-wrap:wrap">
+  <button type="button" class="js-demo demo-thumb" aria-label="Voir la vidéo : comment ça marche (1 minute)">
+    <img src="/video/poster-16x9.jpg" alt="" class="thumb-h" loading="lazy"><img src="/video/poster-9x16.jpg" alt="" class="thumb-v" loading="lazy">
+    <span class="demo-play" aria-hidden="true">▶</span><span class="demo-cap">Voir Lampe en action · 1 min</span>
+  </button>
   <div style="flex:1 1 420px;min-width:0">
     <p style="margin:0 0 12px;color:#8A6100;font-weight:600;font-size:14px;letter-spacing:.06em">PENDANT LE CULTE</p>
     <h2 class="ff" style="margin:0;font-size:44px;line-height:1.1;font-weight:600">Prêchez. Lampe suit.</h2>
@@ -333,6 +351,33 @@ details[open] .plus{transform:rotate(45deg)}
 </footer>
 </div>
 
+<div class="demo-overlay" id="demoOverlay" hidden role="dialog" aria-modal="true" aria-label="Vidéo : comment fonctionne Lampe">
+  <button type="button" class="demo-close" id="demoClose" aria-label="Fermer la vidéo">×</button>
+  <video id="demoVideo" controls playsinline preload="none"></video>
+</div>
+<script>
+// "Comment ça marche": the 9:16 film on phones, the 16:9 film on computers.
+(function () {
+  var ov = document.getElementById('demoOverlay'), v = document.getElementById('demoVideo'), last = null;
+  function phone() { return window.matchMedia('(max-width: 767px)').matches || (window.matchMedia('(orientation: portrait)').matches && window.matchMedia('(max-width: 1024px)').matches); }
+  function open(e) {
+    if (e) e.preventDefault(); last = document.activeElement;
+    var vert = phone();
+    v.poster = vert ? '/video/poster-9x16.jpg' : '/video/poster-16x9.jpg';
+    var src = vert ? '/video/lampe-demo-9x16.mp4' : '/video/lampe-demo-16x9.mp4';
+    if (v.getAttribute('src') !== src) v.setAttribute('src', src);
+    ov.hidden = false; document.body.style.overflow = 'hidden';
+    v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {});
+    document.getElementById('demoClose').focus();
+  }
+  function close() { v.pause(); ov.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+  document.querySelectorAll('.js-demo').forEach(function (a) { a.addEventListener('click', open); });
+  document.getElementById('demoClose').addEventListener('click', close);
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) close(); });
+  v.addEventListener('ended', function () { setTimeout(close, 600); });
+})();
+</script>
 <script>
 // On a Mac, the Mac button comes first and is highlighted.
 (function () {
