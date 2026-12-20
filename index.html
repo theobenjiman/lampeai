@@ -51,9 +51,10 @@ details[open] .plus{transform:rotate(45deg)}
   <h1 class="ff" style="margin:0 auto;max-width:920px;font-size:clamp(40px,6vw,72px);line-height:1.04;font-weight:600;letter-spacing:-.01em">Le verset à l'écran, au moment où il est prêché.</h1>
   <p style="margin:24px auto 0;max-width:680px;font-size:19px;line-height:1.6;color:#4a4238">Lampe écoute la prédication en français et projette tout seul les versets cités — même avec l'accent, même sans « chapitre » ni « verset », même sans Internet.</p>
   <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px">
-    <a href="#telecharger" style="background:#F2C14E;color:#251C13;padding:16px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger gratuitement pour Windows</a>
-    <a href="#comment" style="border:1px solid rgba(176,125,10,.4);color:#251C13;padding:16px 26px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px">Comment ça marche</a>
+    <a href="/telecharger" class="dl dl-win" style="background:#F2C14E;color:#251C13;border:1px solid #F2C14E;padding:16px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger pour Windows</a>
+    <a href="/telecharger-mac" class="dl dl-mac" style="background:#fff;color:#251C13;border:1px solid rgba(176,125,10,.4);padding:16px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger pour Mac</a>
   </div>
+  <p style="margin:14px 0 0;font-size:14px;color:#6c665b">Gratuit · Windows 10 et 11 · Mac Apple M1–M4 et Intel (macOS 11+) · <a href="#comment" style="color:#8A6100">Comment ça marche</a></p>
 
   <!-- Real app window + projector -->
   <div style="position:relative;margin:64px auto 0;max-width:1100px;padding-bottom:90px;text-align:left">
@@ -315,8 +316,8 @@ details[open] .plus{transform:rotate(45deg)}
   <div style="background:#ffffff;border:1px solid rgba(176,125,10,.4);border-radius:24px;padding:56px 28px;text-align:center">
     <h2 class="ff" style="margin:0;font-size:clamp(34px,4.5vw,52px);font-weight:600;line-height:1.1">Que la Parole reste à l'écran.</h2>
     <p style="margin:16px auto 0;max-width:560px;color:#4a4238;font-size:17px;line-height:1.6">Téléchargez Lampe et essayez-le dimanche prochain. Gratuit hors ligne, pour Windows 10 et 11 et pour Mac.</p>
-    <a href="/telecharger" style="display:inline-block;margin-top:28px;background:#F2C14E;color:#251C13;padding:16px 28px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger Lampe pour Windows</a>
-    <a href="/telecharger-mac" style="display:inline-block;margin:28px 0 0 10px;border:1px solid rgba(176,125,10,.4);color:#251C13;padding:16px 28px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger pour Mac</a>
+    <a href="/telecharger" class="dl dl-win" style="display:inline-block;margin:28px 6px 0;background:#F2C14E;color:#251C13;border:1px solid #F2C14E;padding:16px 28px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger Lampe pour Windows</a>
+    <a href="/telecharger-mac" class="dl dl-mac" style="display:inline-block;margin:28px 6px 0;background:#fff;color:#251C13;border:1px solid rgba(176,125,10,.4);padding:16px 28px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger pour Mac</a>
     <p style="margin:14px auto 0;max-width:560px;color:#6c665b;font-size:14px;line-height:1.6">Mac (Apple M1–M4 et Intel, macOS 11 ou plus récent) : ouvrez le fichier téléchargé, puis glissez Lampe dans Applications.</p>
   </div>
 </section>
@@ -332,5 +333,18 @@ details[open] .plus{transform:rotate(45deg)}
 </footer>
 </div>
 
+<script>
+// On a Mac, the Mac button comes first and is highlighted.
+(function () {
+  var mac = /Mac/i.test(navigator.platform || '') || /Macintosh/i.test(navigator.userAgent || '');
+  if (!mac || /iPhone|iPad/i.test(navigator.userAgent || '')) return;
+  document.querySelectorAll('.dl-mac').forEach(function (m) {
+    var w = m.parentNode.querySelector('.dl-win'); if (!w) return;
+    var ms = m.getAttribute('style'), ws = w.getAttribute('style');
+    m.setAttribute('style', ms.replace('background:#fff;color:#251C13;border:1px solid rgba(176,125,10,.4)', 'background:#F2C14E;color:#251C13;border:1px solid #F2C14E')); w.setAttribute('style', ws.replace('background:#F2C14E;color:#251C13;border:1px solid #F2C14E', 'background:#fff;color:#251C13;border:1px solid rgba(176,125,10,.4)'));
+    m.parentNode.insertBefore(m, w);
+  });
+})();
+</script>
 </body>
 </html>
