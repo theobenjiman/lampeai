@@ -9,7 +9,7 @@
     "sha256": "1a6d366e2b309eaefd58b38661c8f755e919f78b685548879b08c9f9dffb6970"
   },
   "patch": {
-    "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.25/Lampe-MiseAJour-0.9.25.exe",
+    "url": "Lampe-MiseAJour-0.9.25.exe",
     "size": 14691123,
     "sha256": "0f463e657c0a5c5aedb9b22810e915508920e8770b40e634e6ee7c4596ded58e"
   }
