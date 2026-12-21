@@ -15,6 +15,11 @@
       "source": "/download",
       "destination": "/telecharger",
       "permanent": false
+    },
+    {
+      "source": "/telecharger-semence",
+      "destination": "https://github.com/theobenjiman/lampeai/releases/download/semence-1.0.0/Semence.apk",
+      "permanent": false
     }
   ],
   "headers": [

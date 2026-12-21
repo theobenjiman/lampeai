@@ -1,16 +1,16 @@
 {
-  "version": "0.9.26",
+  "version": "0.9.27",
   "electron": "33.2.1",
-  "notes": "Thèmes à partir de vos images (JPG, PNG, WEBP, GIF, TIFF, HEIC…), par bouton ou glisser-déposer.",
-  "date": "2026-12-20",
+  "notes": "Semence : publiez les notes du message sur le téléphone des fidèles, et affichez le code de l'église à l'écran.",
+  "date": "2026-12-21",
   "full": {
-    "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.26/Lampe-Setup.exe",
-    "size": 148128829,
-    "sha256": "406f5e5fcfd4c8074129e3fda73bf8b46216e0ef08b2e8670f741b7488f4d3c3"
+    "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.27/Lampe-Setup.exe",
+    "size": 148407131,
+    "sha256": "0fe1f63abd1aea69a08535161f9b70099a7d61550b90568cd8fa13cbfa3a987e"
   },
   "patch": {
-    "url": "Lampe-MiseAJour-0.9.26.exe",
-    "size": 15150315,
-    "sha256": "f7c0af5ed9e295c8cb9350685260d3c4e89647d72242894543c308407b7718cd"
+    "url": "Lampe-MiseAJour-0.9.27.exe",
+    "size": 15355409,
+    "sha256": "4f489f76ec85ce3272921dde23a10cdfa4045e1b37e23e1ef1efd5402d342d57"
   }
 }
