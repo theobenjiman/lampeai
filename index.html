@@ -4,384 +4,268 @@
 <meta charset="utf-8">
 <title>Lampe — les versets à l'écran pendant la prédication</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Lampe écoute la prédication en français et projette tout seul les versets cités, même avec l'accent africain. Logiciel Windows pour les églises.">
+<meta name="description" content="Lampe écoute la prédication en français et projette tout seul les versets cités, même avec l'accent africain. Logiciel gratuit pour Windows et Mac.">
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:title" content="Lampe — le verset à l'écran, au moment où il est prêché"><meta property="og:description" content="Logiciel de projection des versets pour les églises francophones. Fonctionne sans Internet.">
-<meta property="og:image" content="https://lampeai.app/img/eglise-culte.jpg"><meta property="og:url" content="https://lampeai.app/"><meta name="theme-color" content="#e6f1ed">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#e9f3ee}
-.space{background:
- radial-gradient(900px 600px at 85% 0%,rgba(242,193,78,.16),transparent 70%),
- radial-gradient(1000px 800px at 0% 40%,rgba(255,255,255,.55),transparent 70%),
- linear-gradient(160deg,#e3f0eb 0%,#e9f3ee 40%,#f4f5ec 75%,#fdf9ee 100%)}
-a{color:#8A6100}a:hover{color:#251C13}
-.ff{font-family:'Fraunces',Georgia,serif}
-summary{cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-details[open] .plus{transform:rotate(45deg)}
-@keyframes glow{from{opacity:.55}to{opacity:1}}
-.flame{animation:glow 2.4s ease-in-out infinite alternate}
-@media (prefers-reduced-motion: reduce){.flame{animation:none}}
-.live-h{background:url(/img/paques-bg.jpg) center / cover}
-.live-v{background:url(/img/paques-bg.jpg) 22% center / cover}
-</style>
-<style>
-html,body{overflow-x:clip}
-.demo-thumb{position:relative;display:block;width:100%;max-width:1100px;margin:0 auto 40px;padding:0;border:0;border-radius:20px;overflow:hidden;cursor:pointer;box-shadow:0 24px 60px rgba(37,28,19,.16);background:#e3f0eb;flex-basis:100%}
-.demo-thumb img{display:block;width:100%;height:auto}
-.demo-thumb .thumb-v{display:none}
-.demo-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:#F2C14E;color:#251C13;font-size:36px;display:flex;align-items:center;justify-content:center;padding-left:6px;box-shadow:0 10px 30px rgba(37,28,19,.25);transition:transform .2s}
-.demo-thumb:hover .demo-play{transform:translate(-50%,-50%) scale(1.06)}
-.demo-cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(37,28,19,.78);color:#fdf9ee;font:600 15px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;white-space:nowrap}
-.demo-overlay{position:fixed;inset:0;z-index:1000;background:rgba(20,16,11,.88);display:flex;align-items:center;justify-content:center;padding:24px}
-.demo-overlay[hidden]{display:none}
-.demo-overlay video{max-width:min(1280px,100%);max-height:calc(100vh - 80px);border-radius:14px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.demo-close{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:#fdf9ee;color:#251C13;font-size:26px;line-height:1;cursor:pointer}
-@media (max-width:767px){.demo-thumb{max-width:420px}.demo-thumb .thumb-h{display:none}.demo-thumb .thumb-v{display:block}.demo-overlay{padding:0}.demo-overlay video{max-height:100vh;height:100vh;width:auto;border-radius:0}}
-</style>
-<style>
-.topbar{max-width:1200px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:28px;position:relative;z-index:50}
-.tb-logo{display:flex;align-items:center;text-decoration:none}
-.tb-logo img{height:30px;width:auto;display:block}
-.tb-nav{display:flex;gap:24px;flex:1;font-size:15px}
-.tb-nav a{color:#4a4238;text-decoration:none}
-.tb-nav a:hover{color:#251C13}
-.tb-dl{background:#F2C14E;color:#251C13;padding:12px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap}
-.tb-menu{display:none;width:44px;height:44px;border:1px solid #d9e2dc;border-radius:10px;background:#fff;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
-.tb-menu span{display:block;width:20px;height:2px;background:#251C13;border-radius:2px}
-.tb-menu[aria-expanded=true] span{display:none}
-.tb-menu[aria-expanded=true]::after{content:"×";font:400 30px/1 Inter,system-ui,sans-serif;color:#251C13;margin-top:-3px}
-@media (max-width:820px){
-  .topbar{padding:14px 18px;gap:10px}
-  .tb-logo{margin-right:auto}
-  .tb-logo img{height:26px}
-  .tb-dl{padding:10px 14px;font-size:14px}
-  .tb-menu{display:flex}
-  .tb-nav{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;gap:0;background:#fff;border:1px solid #d9e2dc;border-radius:16px;box-shadow:0 20px 50px rgba(37,28,19,.14);padding:8px;font-size:17px}
-  .tb-nav.open{display:flex}
-  .tb-nav a{padding:14px 14px;border-radius:10px}
-  .tb-nav a:active{background:#eef6f2}
-}
-</style>
+<meta property="og:image" content="https://lampeai.app/img/eglise-culte.jpg"><meta property="og:url" content="https://lampeai.app/"><meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="/css/font.css">
+<link rel="stylesheet" href="/css/menu.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/menu.js" defer></script>
 </head>
 <body>
-<div style="font-family:Inter,system-ui,sans-serif;color:#251C13;min-height:100vh" class="space">
 
-<!-- NAV -->
-<header class="topbar">
-  <a href="#" aria-label="Lampe, accueil" class="tb-logo"><img src="/img/lampe-logo.png" alt="Lampe"></a>
-  <nav aria-label="Principale" class="tb-nav" id="tbNav">
+<header class="ts-track" lang="fr">
+  <nav class="menu" data-ts-menu="Menu" aria-label="Principale">
+    <a href="/" rel="home" aria-label="Lampe, accueil"><img src="/img/lampe-logo.png" alt="Lampe" width="127" height="30"></a>
     <a href="#fonctions">Fonctionnalités</a>
+    <a href="#semence">Semence</a>
     <a href="#direct">Direct</a>
     <a href="#tarifs">Tarifs</a>
-    <a href="#faq">Questions</a>
-    <a href="/abonnement">S'abonner</a>
+    <a href="#questions">Questions</a>
+    <a href="/abonnement" data-ts-keep>S'abonner</a>
   </nav>
-  <a href="#telecharger" class="tb-dl">Télécharger</a>
-  <button type="button" class="tb-menu" id="tbMenu" aria-label="Menu" aria-expanded="false" aria-controls="tbNav"><span></span><span></span><span></span></button>
+
+  <h1 class="title"><span class="line">Le pasteur dit <span class="ref">« Jean 3:16 »</span>.</span> <span class="line">L'écran l'affiche.</span></h1>
+  <p class="context">Lampe écoute la prédication et projette chaque verset cité. Gratuit pour Windows et Mac, même sans Internet.</p>
+
+  <div class="work">
+    <div class="screen" id="screen" role="img" aria-labelledby="verseText">
+      <span class="tag">Exemple · écran du projecteur</span>
+      <div class="verse" id="verseText"><p id="vText">Car Dieu a tant aimé le monde qu’il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu’il ait la vie éternelle.</p><cite id="vRef">Jean 3:16</cite></div>
+    </div>
+  </div>
+
+  <div class="heard" aria-live="polite"><p class="said" id="said">« … ouvrons nos Bibles à <mark>Jean 3 16</mark>. »</p><p class="how" id="how">Référence complète : affiché tout de suite</p></div>
+
+  <div class="action">
+    <a class="ts-button dl-win" href="/telecharger">Télécharger pour Windows</a>
+    <a class="ts-button quiet dl-mac" href="/telecharger-mac">Télécharger pour Mac</a>
+    <p class="note">Gratuit. Windows 10 et 11, macOS 11 ou plus récent. <button type="button" class="film js-demo">Voir la vidéo (1 min)</button></p>
+  </div>
+
+  <div class="other">
+    <div class="timeline">
+      <button type="button" class="play" id="play" aria-label="Lire l'exemple"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="playIcon" d="M5 3l12 7-12 7z" fill="currentColor"/></svg></button>
+      <div class="track-bar">
+        <div class="rail"></div><div class="done" id="done"></div>
+        <input type="range" id="seek" min="0" max="45" step="0.05" value="2.2" aria-label="Moment de la prédication, en minutes" aria-valuetext="2 minutes">
+      </div>
+      <div class="marks" id="marks"></div>
+    </div>
+  </div>
 </header>
 
-<!-- HERO -->
-<section style="max-width:1200px;margin:0 auto;padding:56px 24px 40px;text-align:center">
-  <p style="display:inline-block;margin:0 0 22px;padding:6px 14px;border:1px solid rgba(176,125,10,.4);border-radius:999px;color:#8A6100;font-size:13px;font-weight:600;letter-spacing:.04em">LOGICIEL DE PROJECTION POUR LES ÉGLISES FRANCOPHONES</p>
-  <h1 class="ff" style="margin:0 auto;max-width:920px;font-size:clamp(40px,6vw,72px);line-height:1.04;font-weight:600;letter-spacing:-.01em">Le verset à l'écran, au moment où il est prêché.</h1>
-  <p style="margin:24px auto 0;max-width:680px;font-size:19px;line-height:1.6;color:#4a4238">Lampe écoute la prédication en français et projette tout seul les versets cités — même avec l'accent, même sans « chapitre » ni « verset », même sans Internet.</p>
-  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px">
-    <a href="/telecharger" class="dl dl-win" style="background:#F2C14E;color:#251C13;border:1px solid #F2C14E;padding:16px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger pour Windows</a>
-    <a href="/telecharger-mac" class="dl dl-mac" style="background:#fff;color:#251C13;border:1px solid rgba(176,125,10,.4);padding:16px 26px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger pour Mac</a>
-  </div>
-  <p style="margin:14px 0 0;font-size:14px;color:#6c665b">Gratuit · Windows 10 et 11 · Mac Apple M1–M4 et Intel (macOS 11+) · <a href="#comment" class="js-demo" style="color:#8A6100;font-weight:600">▶ Comment ça marche (1 min)</a></p>
+<main class="ts-flow">
 
-  <!-- Real app window + projector -->
-  <div style="position:relative;margin:64px auto 0;max-width:1100px;padding-bottom:90px;text-align:left">
-    <div style="border-radius:16px;overflow:hidden;border:1px solid #d9e2dc;background:#ffffff;box-shadow:0 40px 100px rgba(37,28,19,.16)">
-      <div style="display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid #e2e8e3">
-        <span style="width:11px;height:11px;border-radius:50%;background:#d9e2dc;display:inline-block"></span><span style="width:11px;height:11px;border-radius:50%;background:#d9e2dc;display:inline-block"></span><span style="width:11px;height:11px;border-radius:50%;background:#d9e2dc;display:inline-block"></span>
-        <span style="margin-left:10px;font-size:12px;color:#857d70">Lampe — écran de l'opérateur</span>
-      </div>
-      <img src="/img/operator-clair.jpg" alt="L'écran de l'opérateur de Lampe pendant une prédication : transcription en direct, verset à l'écran et versets détectés" style="display:block;width:100%;height:auto">
+  <div class="piece-2">
+    <img class="work shot" src="/img/operator-clair.jpg" width="1280" height="800" alt="L'écran de l'opérateur de Lampe : la prédication écrite en direct, le verset à l'écran et la liste des versets trouvés" loading="lazy">
+    <p class="context"><strong>Sur le PC de l'opérateur :</strong> la prédication s'écrit en direct et chaque verset trouvé s'ajoute à la liste. Il peut corriger ou garder un verset d'un clic.</p>
+    <img class="other shot" src="/img/theme-cene-vigne.jpg" width="1280" height="720" alt="Le projecteur affiche Jean 15:5 sur le fond Sainte Cène" loading="lazy">
+    <p class="second"><strong>Sur le projecteur :</strong> seulement le verset, sur le fond de votre choix.</p>
+  </div>
+
+  <section class="piece-3" id="fonctions" aria-labelledby="h-comprend">
+    <h2 class="heading" id="h-comprend">Lampe comprend la façon dont on prêche vraiment</h2>
+    <div class="work">
+      <table class="heardlist">
+        <thead><tr><th scope="col">Le pasteur dit</th><th scope="col">À l'écran</th><th scope="col">Ce que fait Lampe</th></tr></thead>
+        <tbody>
+          <tr><td>« Jean 3 16 »</td><td>Jean 3:16</td><td>Pas besoin de dire « chapitre » ni « verset ».</td></tr>
+          <tr><td>« Romains huit VCS vingt-huit »</td><td>Romains 8:28</td><td>Corrige les mots mal entendus, comme « VCS » pour « verset ». Le modèle vocal est fait pour le français, accents d'Afrique compris.</td></tr>
+          <tr><td>« 1 Corinthiens 6… sortez du milieu d'eux et séparez-vous »</td><td>2 Corinthiens 6:17</td><td>Propose le verset d'après ses mots, même si 1 et 2 Corinthiens sont confondus.</td></tr>
+          <tr><td>« Car ceux qu'il a connus d'avance… »</td><td>Romains 8:29</td><td>Suit la lecture d'un verset au suivant.</td></tr>
+          <tr><td>« Continuons. »</td><td>Verset suivant</td><td>Obéit à ses mots : « verset suivant », « verset précédent », « chapitre suivant ».</td></tr>
+        </tbody>
+      </table>
     </div>
-    <figure style="position:absolute;right:-24px;bottom:0;width:min(44%,460px);margin:0;border-radius:14px;overflow:hidden;border:1px solid #d9d2c0;box-shadow:0 30px 80px rgba(37,28,19,.18)">
-      <img src="/img/theme-cene-vigne.jpg" alt="Écran du projecteur affichant Jean 15:5 sur le thème Sainte Cène" style="display:block;width:100%;height:auto">
-      <figcaption style="position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;background:rgba(18,15,11,.85);color:#F2C14E;padding:4px 10px;border-radius:999px">Écran du projecteur</figcaption>
-    </figure>
-  </div>
-</section>
+    <div class="action"><button type="button" class="ts-button quiet js-demo">Voir Lampe pendant un culte (1 min)</button></div>
+  </section>
 
-<!-- BIBLES STRIP -->
-<section style="max-width:1200px;margin:0 auto;padding:24px 24px 64px;text-align:center">
-  <p style="margin:0 0 16px;color:#857d70;font-size:14px">8 Bibles françaises incluses, gratuites, sans Internet</p>
-  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-    <span style="border:1px solid #d9e2dc;border-radius:999px;padding:8px 14px;font-size:14px;color:#4a4238">Louis Segond 1910</span><span style="border:1px solid #d9e2dc;border-radius:999px;padding:8px 14px;font-size:14px;color:#4a4238">King James française</span><span style="border:1px solid #d9e2dc;border-radius:999px;padding:8px 14px;font-size:14px;color:#4a4238">Darby</span><span style="border:1px solid #d9e2dc;border-radius:999px;padding:8px 14px;font-size:14px;color:#4a4238">Martin</span><span style="border:1px solid #d9e2dc;border-radius:999px;padding:8px 14px;font-size:14px;color:#4a4238">Crampon 1923</span><span style="border:1px solid #d9e2dc;border-radius:999px;padding:8px 14px;font-size:14px;color:#4a4238">Bovet-Bonnet</span><span style="border:1px solid #d9e2dc;border-radius:999px;padding:8px 14px;font-size:14px;color:#4a4238">Perret-Gentil</span><span style="border:1px solid #d9e2dc;border-radius:999px;padding:8px 14px;font-size:14px;color:#4a4238">Vigouroux</span>
-  </div>
-</section>
+  <figure class="piece-4" style="margin-inline:0;margin-block-end:0">
+    <img class="work" src="/img/eglise-culte.jpg" width="1912" height="823" alt="Un pasteur prêche ; Jean 14:6 est projeté et l'assemblée lit avec lui" loading="lazy">
+    <figcaption class="context">Le pasteur prêche. L'église lit avec lui.</figcaption>
+  </figure>
 
-<!-- CHURCH PHOTO -->
-<section style="max-width:1200px;margin:0 auto;padding:16px 24px 48px">
-  <div style="position:relative;border-radius:24px;overflow:hidden;border:1px solid #d9e2dc">
-    <img src="/img/eglise-culte.jpg" alt="Un pasteur prêche ; le verset Jean 14:6 est projeté et l'assemblée lit avec lui" style="display:block;width:100%;aspect-ratio:21 / 9;object-fit:cover;object-position:center 30%;background:#ffffff">
-    <div style="position:absolute;left:0;right:0;bottom:0;padding:28px 32px;background:linear-gradient(0deg,rgba(12,10,7,.88),rgba(12,10,7,0))">
-      <p class="ff" style="margin:0;font-size:clamp(22px,2.6vw,32px);font-weight:600;color:#FDF9EE">Le pasteur prêche. L'église lit avec lui.</p>
+  <section class="piece-5" aria-labelledby="h-tout">
+    <h2 class="heading" id="h-tout">Tout ce qu'il faut le dimanche</h2>
+    <dl class="records facts">
+      <div><dt>Sans Internet</dt><dd>La reconnaissance vocale tourne sur le PC. Rien ne sort de l'église, et une coupure ne vous arrête pas.</dd></div>
+      <div><dt>8 Bibles françaises</dt><dd>Incluses et gratuites.<small>Louis Segond 1910, King James française, Darby, Martin, Crampon 1923, Bovet-Bonnet, Perret-Gentil, Vigouroux.</small></dd></div>
+      <div><dt>Thèmes</dt><dd>Fonds, polices et couleurs. Importez une photo ou l'affiche de votre événement, et partagez vos thèmes entre églises.</dd></div>
+      <div><dt>Images et vidéos</dt><dd>Annonces, clips et compte à rebours, projetés en fondu avec lecture, boucle et volume.</dd></div>
+      <div><dt>Sortie NDI</dt><dd>Envoyez les versets à vMix, OBS ou une régie, en plein écran ou en bandeau transparent.</dd></div>
+      <div><dt>Direct</dt><dd>YouTube, Facebook, TikTok et RTMP, en horizontal et en vertical, avec reconnexion automatique.</dd></div>
+      <div><dt>Notes et carrousel</dt><dd>À la fin du culte, les notes du message et des images prêtes à partager.</dd></div>
+      <div><dt>Semence</dt><dd>Publiez les notes dans l'application des membres. <a href="#semence">Voir Semence</a></dd></div>
+    </dl>
+  </section>
+
+  <div class="piece-6" id="direct">
+    <div class="work live" aria-hidden="true">
+      <div class="h"><span class="where">YouTube · Facebook</span><div class="band">Je puis tout par celui qui me fortifie.<b>Philippiens 4:13</b></div></div>
+      <div class="v"><span class="where">TikTok</span><div class="band">Je puis tout par celui qui me fortifie.<b>Philippiens 4:13</b></div></div>
     </div>
-  </div>
-</section>
-
-<!-- THEMES -->
-<section style="max-width:1200px;margin:0 auto;padding:64px 24px">
-  <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px">
-    <div style="max-width:620px">
-      <p style="margin:0 0 12px;color:#8A6100;font-weight:600;font-size:14px;letter-spacing:.06em">THÈMES</p>
-      <h2 class="ff" style="margin:0;font-size:44px;line-height:1.1;font-weight:600">Des fonds pour chaque saison de l'église</h2>
-    </div>
-    <p style="margin:0;max-width:420px;color:#4a4238;font-size:16px;line-height:1.6">Pâques, Sainte Cène, adoration, Noël… Choisissez un fond fourni, importez l'affiche de votre événement, ou partagez vos thèmes entre églises.</p>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
-    <figure style="margin:0"><img src="/img/theme-paques-aube.jpg" alt="Jean 11:25 projeté sur le thème Aube de Pâques" style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:cover;border-radius:14px;border:1px solid #e2e8e3"><figcaption style="margin-top:10px;font-size:14px;color:#6c665b"><b style="color:#251C13">Aube de Pâques</b> · Jean 11:25</figcaption></figure>
-    <figure style="margin:0"><img src="/img/theme-cene-vigne.jpg" alt="Jean 15:5 projeté sur le thème Vigne de la Sainte Cène" style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:cover;border-radius:14px;border:1px solid #e2e8e3"><figcaption style="margin-top:10px;font-size:14px;color:#6c665b"><b style="color:#251C13">Sainte Cène, la vigne</b> · Jean 15:5</figcaption></figure>
-    <figure style="margin:0"><img src="/img/theme-adoration-gloire.jpg" alt="Psaume 150:6 projeté sur le thème Gloire" style="display:block;width:100%;aspect-ratio:16 / 9;object-fit:cover;border-radius:14px;border:1px solid #e2e8e3"><figcaption style="margin-top:10px;font-size:14px;color:#6c665b"><b style="color:#251C13">Adoration, la gloire</b> · Psaume 150:6</figcaption></figure>
-  </div>
-</section>
-
-<!-- FEATURE: PREACH -->
-<section id="comment" style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;gap:48px;align-items:center;flex-wrap:wrap">
-  <button type="button" class="js-demo demo-thumb" aria-label="Voir la vidéo : comment ça marche (1 minute)">
-    <img src="/video/poster-16x9.jpg" alt="" class="thumb-h" loading="lazy"><img src="/video/poster-9x16.jpg" alt="" class="thumb-v" loading="lazy">
-    <span class="demo-play" aria-hidden="true">▶</span><span class="demo-cap">Voir Lampe en action · 1 min</span>
-  </button>
-  <div style="flex:1 1 420px;min-width:0">
-    <p style="margin:0 0 12px;color:#8A6100;font-weight:600;font-size:14px;letter-spacing:.06em">PENDANT LE CULTE</p>
-    <h2 class="ff" style="margin:0;font-size:44px;line-height:1.1;font-weight:600">Prêchez. Lampe suit.</h2>
-    <p style="margin:18px 0 0;font-size:17px;line-height:1.7;color:#4a4238">Plus besoin de chercher le passage pendant que le pasteur avance. Lampe comprend la façon dont on prêche vraiment :</p>
-    <ul style="margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.5">
-      <li style="display:flex;gap:12px"><span style="color:#8A6100;font-weight:700">→</span><span><b>« Jean 3 16 »</b> suffit, sans « chapitre » ni « verset ».</span></li>
-      <li style="display:flex;gap:12px"><span style="color:#8A6100;font-weight:700">→</span><span><b>Les accents d'Afrique francophone</b> : un modèle vocal entraîné sur le français, et une correction des mots mal entendus.</span></li>
-      <li style="display:flex;gap:12px"><span style="color:#8A6100;font-weight:700">→</span><span><b>Les paraphrases</b> : « 1 Corinthiens 6… je me sépare » propose le bon verset.</span></li>
-      <li style="display:flex;gap:12px"><span style="color:#8A6100;font-weight:700">→</span><span><b>La lecture suivie</b> : quand il enchaîne avec le verset suivant, l'écran suit.</span></li>
-      <li style="display:flex;gap:12px"><span style="color:#8A6100;font-weight:700">→</span><span><b>Ses mots à lui</b> : « prochain verset », « continuons », « verset précédent », « chapitre suivant ».</span></li>
-    </ul>
-  </div>
-  <div style="flex:1 1 420px;min-width:0;background:#ffffff;border:1px solid #d9e2dc;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px">
-    <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;color:#857d70;width:64px">Entendu</span><span style="font-style:italic;color:#4a4238">« Romains huit vingt-huit »</span></div>
-    <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;color:#857d70;width:64px">Projeté</span><span style="color:#8A6100;font-weight:700">Romains 8:28</span></div>
-    <div style="height:1px;background:#e2e8e3"></div>
-    <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;color:#857d70;width:64px">Entendu</span><span style="font-style:italic;color:#4a4238">« Car ceux qu'il a connus d'avance… »</span></div>
-    <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;color:#857d70;width:64px">Projeté</span><span style="color:#8A6100;font-weight:700">Romains 8:29</span><span style="font-size:12px;color:#857d70">· lecture suivie</span></div>
-    <div style="height:1px;background:#e2e8e3"></div>
-    <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;color:#857d70;width:64px">Entendu</span><span style="font-style:italic;color:#4a4238">« Psaume 23… de verts pâturages »</span></div>
-    <div style="display:flex;gap:10px;align-items:baseline"><span style="font-size:12px;color:#857d70;width:64px">Suggéré</span><span style="color:#8A6100;font-weight:700">Psaumes 23:2</span></div>
-  </div>
-</section>
-
-<!-- FEATURES GRID -->
-<section id="fonctions" style="max-width:1200px;margin:0 auto;padding:64px 24px">
-  <h2 class="ff" style="margin:0 0 12px;font-size:44px;font-weight:600;text-align:center">Tout ce qu'il faut pour l'équipe média</h2>
-  <p style="margin:0 auto 44px;max-width:640px;text-align:center;color:#4a4238;font-size:17px;line-height:1.6">Un seul logiciel pour les versets, les médias et le direct.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
-    
-      <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:16px;padding:24px">
-        <div style="width:40px;height:40px;border-radius:10px;background:#fbf1d4;display:flex;align-items:center;justify-content:center;color:#8A6100;font-weight:700;font-size:18px">1</div>
-        <h3 style="margin:16px 0 8px;font-size:18px">Sans Internet</h3>
-        <p style="margin:0;color:#6c665b;font-size:15px;line-height:1.6">La reconnaissance vocale tourne sur le PC. Rien ne sort de l’église, et une coupure ne vous arrête pas.</p>
-      </div>
-    
-      <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:16px;padding:24px">
-        <div style="width:40px;height:40px;border-radius:10px;background:#fbf1d4;display:flex;align-items:center;justify-content:center;color:#8A6100;font-weight:700;font-size:18px">2</div>
-        <h3 style="margin:16px 0 8px;font-size:18px">Accents africains</h3>
-        <p style="margin:0;color:#6c665b;font-size:15px;line-height:1.6">Un modèle conçu pour le français, et une correction des erreurs typiques : « VCS » devient « verset ».</p>
-      </div>
-    
-      <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:16px;padding:24px">
-        <div style="width:40px;height:40px;border-radius:10px;background:#fbf1d4;display:flex;align-items:center;justify-content:center;color:#8A6100;font-weight:700;font-size:18px">3</div>
-        <h3 style="margin:16px 0 8px;font-size:18px">Suggestions</h3>
-        <p style="margin:0;color:#6c665b;font-size:15px;line-height:1.6">Livre et chapitre, puis une paraphrase ? Lampe propose le verset, même si 1 et 2 Corinthiens sont confondus.</p>
-      </div>
-    
-      <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:16px;padding:24px">
-        <div style="width:40px;height:40px;border-radius:10px;background:#fbf1d4;display:flex;align-items:center;justify-content:center;color:#8A6100;font-weight:700;font-size:18px">4</div>
-        <h3 style="margin:16px 0 8px;font-size:18px">Lecture suivie et commandes</h3>
-        <p style="margin:0;color:#6c665b;font-size:15px;line-height:1.6">Il lit le verset suivant, ou dit « continuons » : l’écran avance tout seul.</p>
-      </div>
-    
-      <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:16px;padding:24px">
-        <div style="width:40px;height:40px;border-radius:10px;background:#fbf1d4;display:flex;align-items:center;justify-content:center;color:#8A6100;font-weight:700;font-size:18px">5</div>
-        <h3 style="margin:16px 0 8px;font-size:18px">Thèmes à vos couleurs</h3>
-        <p style="margin:0;color:#6c665b;font-size:15px;line-height:1.6">Fonds, polices et couleurs. Importez une image et partagez vos thèmes entre églises.</p>
-      </div>
-    
-      <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:16px;padding:24px">
-        <div style="width:40px;height:40px;border-radius:10px;background:#fbf1d4;display:flex;align-items:center;justify-content:center;color:#8A6100;font-weight:700;font-size:18px">6</div>
-        <h3 style="margin:16px 0 8px;font-size:18px">Images et vidéos</h3>
-        <p style="margin:0;color:#6c665b;font-size:15px;line-height:1.6">Annonces, clips, compte à rebours : projetés en fondu, avec lecture, boucle et volume.</p>
-      </div>
-    
-      <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:16px;padding:24px">
-        <div style="width:40px;height:40px;border-radius:10px;background:#fbf1d4;display:flex;align-items:center;justify-content:center;color:#8A6100;font-weight:700;font-size:18px">7</div>
-        <h3 style="margin:16px 0 8px;font-size:18px">Sortie NDI</h3>
-        <p style="margin:0;color:#6c665b;font-size:15px;line-height:1.6">Envoyez les versets à vMix, OBS ou une régie, en plein écran ou en bandeau transparent.</p>
-      </div>
-    
-      <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:16px;padding:24px">
-        <div style="width:40px;height:40px;border-radius:10px;background:#fbf1d4;display:flex;align-items:center;justify-content:center;color:#8A6100;font-weight:700;font-size:18px">8</div>
-        <h3 style="margin:16px 0 8px;font-size:18px">Direct intégré</h3>
-        <p style="margin:0;color:#6c665b;font-size:15px;line-height:1.6">YouTube, Facebook, TikTok et RTMP, en horizontal et en vertical, avec reconnexion automatique.</p>
-      </div>
-    
-      <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:16px;padding:24px">
-        <div style="width:40px;height:40px;border-radius:10px;background:#fbf1d4;display:flex;align-items:center;justify-content:center;color:#8A6100;font-weight:700;font-size:18px">9</div>
-        <h3 style="margin:16px 0 8px;font-size:18px">Notes et carrousel</h3>
-        <p style="margin:0;color:#6c665b;font-size:15px;line-height:1.6">À la fin du culte, les notes du message et des images prêtes à partager, aux couleurs de l’église.</p>
-      </div>
-    
-  </div>
-</section>
-
-<!-- LIVE -->
-<section id="direct" style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;gap:48px;align-items:center;flex-wrap:wrap-reverse">
-  <div style="flex:1 1 460px;min-width:0;display:flex;gap:16px;align-items:flex-end;justify-content:center">
-    <div class="live-h" style="flex:1;max-width:400px;aspect-ratio:16/9;border-radius:12px;background-color:#22303a;position:relative;overflow:hidden;border:1px solid #d9e2dc">
-      <div style="position:absolute;left:8%;right:8%;bottom:9%;background:rgba(10,8,6,.82);border-radius:8px;padding:10px 12px;color:#FDF9EE">
-        <p class="ff" style="margin:0;font-size:13px;line-height:1.4">Je puis tout par celui qui me fortifie.</p>
-        <p style="margin:4px 0 0;font-size:11px;color:#F2C14E;font-weight:700">Philippiens 4:13</p>
-      </div>
-      <span style="position:absolute;top:10px;left:10px;font-size:11px;background:#b13a2e;color:#fff;border-radius:4px;padding:2px 6px;font-weight:700">YouTube · Facebook</span>
-    </div>
-    <div class="live-v" style="width:130px;aspect-ratio:9/16;border-radius:12px;background-color:#22303a;position:relative;overflow:hidden;border:1px solid #d9e2dc">
-      <div style="position:absolute;left:7%;right:7%;bottom:22%;background:rgba(10,8,6,.82);border-radius:6px;padding:7px;color:#FDF9EE">
-        <p class="ff" style="margin:0;font-size:11px;line-height:1.3">Je puis tout par celui qui me fortifie.</p>
-        <p style="margin:3px 0 0;font-size:9px;color:#F2C14E;font-weight:700">Philippiens 4:13</p>
-      </div>
-      <span style="position:absolute;top:8px;left:8px;font-size:10px;background:#111;color:#fff;border-radius:4px;padding:2px 5px;font-weight:700">TikTok</span>
+    <div class="context">
+      <h2>Le culte en direct, avec les versets.</h2>
+      <p>Diffusez sur YouTube, Facebook, TikTok et tout serveur RTMP en même temps, depuis Lampe. La caméra avec les versets en bandeau, ou l'écran du projecteur tel quel.</p>
+      <p>En vertical pour TikTok, Reels et Shorts, l'image suit le prédicateur quand il se déplace.</p>
     </div>
   </div>
-  <div style="flex:1 1 420px;min-width:0">
-    <p style="margin:0 0 12px;color:#8A6100;font-weight:600;font-size:14px;letter-spacing:.06em">DIFFUSION EN DIRECT</p>
-    <h2 class="ff" style="margin:0;font-size:44px;line-height:1.1;font-weight:600">Le culte en direct, versets compris.</h2>
-    <p style="margin:18px 0 0;font-size:17px;line-height:1.7;color:#4a4238">Diffusez sur YouTube, Facebook, TikTok et tout serveur RTMP en même temps, directement depuis Lampe. La caméra avec les versets en bandeau, ou l'écran de projection tel quel.</p>
-    <p style="margin:14px 0 0;font-size:17px;line-height:1.7;color:#4a4238">En vertical pour TikTok, Reels et Shorts, l'image <b style="color:#251C13">suit le prédicateur</b> et le garde dans le cadre quand il se déplace.</p>
-  </div>
-</section>
 
-<!-- STEPS -->
-<section style="max-width:1200px;margin:0 auto;padding:64px 24px">
-  <h2 class="ff" style="margin:0 0 40px;font-size:44px;font-weight:600;text-align:center">Prêt en trois étapes</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
-    <div style="border-top:2px solid #F2C14E;padding-top:20px"><p class="ff" style="margin:0;font-size:40px;color:#8A6100">1</p><h3 style="margin:8px 0;font-size:19px">Installez Lampe</h3><p style="margin:0;color:#6c665b;line-height:1.6">Un seul fichier d'installation pour Windows. Les mises à jour arrivent toutes seules.</p></div>
-    <div style="border-top:2px solid #F2C14E;padding-top:20px"><p class="ff" style="margin:0;font-size:40px;color:#8A6100">2</p><h3 style="margin:8px 0;font-size:19px">Choisissez Bible et thème</h3><p style="margin:0;color:#6c665b;line-height:1.6">Louis Segond, King James française… et un fond à vos couleurs : Noël, Pâques, Sainte Cène, ou le vôtre.</p></div>
-    <div style="border-top:2px solid #F2C14E;padding-top:20px"><p class="ff" style="margin:0;font-size:40px;color:#8A6100">3</p><h3 style="margin:8px 0;font-size:19px">Démarrez l'écoute</h3><p style="margin:0;color:#6c665b;line-height:1.6">Branchez le micro, envoyez l'écran au projecteur. Lampe s'occupe du reste.</p></div>
-  </div>
-</section>
+  <section class="piece-7" aria-labelledby="h-themes">
+    <h2 class="heading" id="h-themes">Un fond pour chaque saison de l'église</h2>
+    <p class="context">Pâques, Sainte Cène, adoration, Noël. Choisissez un fond fourni ou importez votre propre image.</p>
+    <div class="work themes">
+      <figure><img src="/img/theme-paques-aube.jpg" width="1280" height="720" alt="Jean 11:25 projeté sur le fond Aube de Pâques" loading="lazy"><figcaption><b>Aube de Pâques</b> · Jean 11:25</figcaption></figure>
+      <figure><img src="/img/theme-cene-vigne.jpg" width="1280" height="720" alt="Jean 15:5 projeté sur le fond Sainte Cène, la vigne" loading="lazy"><figcaption><b>Sainte Cène, la vigne</b> · Jean 15:5</figcaption></figure>
+      <figure><img src="/img/theme-adoration-gloire.jpg" width="1280" height="720" alt="Psaume 150:6 projeté sur le fond Adoration, la gloire" loading="lazy"><figcaption><b>Adoration, la gloire</b> · Psaume 150:6</figcaption></figure>
+    </div>
+  </section>
 
-<!-- AFTER THE SERVICE -->
-<section style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;gap:48px;align-items:center;flex-wrap:wrap">
-  <div style="flex:1 1 380px;min-width:0">
-    <p style="margin:0 0 12px;color:#8A6100;font-weight:600;font-size:14px;letter-spacing:.06em">APRÈS LE CULTE</p>
-    <h2 class="ff" style="margin:0;font-size:44px;line-height:1.1;font-weight:600">Le message continue toute la semaine.</h2>
-    <p style="margin:18px 0 0;font-size:17px;line-height:1.7;color:#4a4238">Quand vous arrêtez l'écoute, Lampe prépare les notes de la prédication : résumé, points du message avec le texte des versets, phrases à retenir, applications et prière.</p>
-    <p style="margin:14px 0 0;font-size:17px;line-height:1.7;color:#4a4238">Et un carrousel prêt à publier sur Instagram, Facebook ou en statut WhatsApp, aux couleurs de votre thème. PDF à imprimer, texte à coller dans WhatsApp.</p>
-  </div>
-  <div style="flex:1 1 560px;min-width:0;position:relative;padding:0 0 120px">
-    <img src="/img/notes-window-clair.jpg" alt="La fenêtre Notes et carrousel de Lampe avec les notes de la prédication et les images du carrousel" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid #d9e2dc;box-shadow:0 30px 80px rgba(37,28,19,.16)">
-    <div style="position:absolute;left:6%;bottom:0;display:flex;gap:0">
-      <img src="/img/car-01.jpg" alt="Carrousel, image 1 : Séparés pour Dieu" style="width:150px;aspect-ratio:4 / 5;object-fit:cover;border-radius:10px;border:3px solid #ffffff;box-shadow:0 18px 40px rgba(37,28,19,.18);transform:rotate(-6deg)">
-      <img src="/img/car-02.jpg" alt="Carrousel, image 2 : 2 Corinthiens 6:17" style="width:150px;aspect-ratio:4 / 5;object-fit:cover;border-radius:10px;border:3px solid #ffffff;box-shadow:0 18px 40px rgba(37,28,19,.18);margin-left:-26px;transform:translateY(-10px)">
-      <img src="/img/car-04.jpg" alt="Carrousel, image 3 : Ne vous conformez pas" style="width:150px;aspect-ratio:4 / 5;object-fit:cover;border-radius:10px;border:3px solid #ffffff;box-shadow:0 18px 40px rgba(37,28,19,.18);margin-left:-26px;transform:rotate(6deg)">
+  <div class="piece-9">
+    <div class="context">
+      <h2>Après le culte, le message continue.</h2>
+      <p>Quand vous arrêtez l'écoute, Lampe prépare les notes de la prédication : résumé, points du message avec le texte des versets, phrases à retenir, applications et prière.</p>
+      <p>Et un carrousel pour Instagram, Facebook ou le statut WhatsApp, aux couleurs de votre thème. En PDF à imprimer ou en texte à coller dans WhatsApp.</p>
+    </div>
+    <div class="work notes-pile">
+      <img class="shot" src="/img/notes-window-clair.jpg" width="1180" height="820" alt="La fenêtre Notes et carrousel de Lampe" loading="lazy">
+      <div class="cards">
+        <img src="/img/car-01.jpg" width="720" height="900" alt="Carrousel, image 1 : Séparés pour Dieu" loading="lazy">
+        <img src="/img/car-02.jpg" width="720" height="900" alt="Carrousel, image 2 : 2 Corinthiens 6:17" loading="lazy">
+        <img src="/img/car-04.jpg" width="720" height="900" alt="Carrousel, image 3 : Ne vous conformez pas" loading="lazy">
+      </div>
     </div>
   </div>
-</section>
 
-<!-- PRICING -->
-<section id="tarifs" style="max-width:1200px;margin:0 auto;padding:64px 24px">
-  <h2 class="ff" style="margin:0 0 12px;font-size:44px;font-weight:600;text-align:center">Des tarifs pensés pour nos églises</h2>
-  <p style="margin:0 auto 44px;max-width:640px;text-align:center;color:#4a4238;font-size:17px;line-height:1.6">Hors ligne, Lampe est gratuit. L'abonnement ajoute la transcription en ligne, plus rapide et plus précise. Paiement en ligne par Mobile Money ou carte.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:stretch">
-    <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px">
-      <h3 style="margin:0;font-size:20px">Gratuit</h3>
-      <p class="ff" style="margin:0;font-size:40px">0 FCFA</p>
-      <p style="margin:0;color:#6c665b;line-height:1.6">Détection vocale sur le PC, sans Internet. 8 Bibles, thèmes, médias, NDI et direct.</p>
-      <a href="#telecharger" style="margin-top:auto;text-align:center;border:1px solid rgba(176,125,10,.4);color:#251C13;padding:13px;border-radius:10px;font-weight:600;text-decoration:none">Télécharger</a>
+  <section class="semence" id="semence" aria-labelledby="h-semence">
+    <div class="sem-text">
+      <img src="/img/semence-icone.png" alt="" width="64" height="64" class="sem-icon">
+      <h2 id="h-semence">Semence : le message sur chaque téléphone.</h2>
+      <p>Semence est l'application gratuite des membres de votre église. Après le culte, Lampe y publie les notes du message en un clic. Les membres rejoignent votre église en scannant le code affiché à l'écran.</p>
+      <ul>
+        <li>Touchez un verset pour le lire.</li>
+        <li>Posez vos questions sur le message.</li>
+        <li>Un quiz et une méditation pour toute la semaine.</li>
+        <li>Leurs propres notes, écrites ou enregistrées pendant le culte.</li>
+      </ul>
+      <div class="sem-act">
+        <a class="ts-button" href="https://apps.apple.com/app/id6850327271">App Store (iPhone)</a>
+        <a class="ts-button" href="/telecharger-semence">Android</a>
+        <a class="ts-button ghost" href="/semence">Découvrir Semence</a>
+      </div>
+      <p class="sem-note">Pour iPhone et Android. Semence est gratuite ; Semence Plus donne plus de questions et d'enregistrements.</p>
     </div>
-    <div style="background:#ffffff;border:2px solid #F2C14E;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px">
-      <h3 style="margin:0;font-size:20px">Standard <span style="font-size:12px;background:#F2C14E;color:#251C13;border-radius:999px;padding:3px 9px;margin-left:6px;vertical-align:3px">Le plus choisi</span></h3>
-      <p class="ff" style="margin:0;font-size:40px">10 000 FCFA<span style="font-family:Inter,sans-serif;font-size:15px;color:#6c665b"> /mois</span></p>
-      <p style="margin:0;color:#6c665b;line-height:1.6">30 heures de transcription en ligne par mois, sur 3 PC. Essai gratuit de 14 jours (5 h).</p>
-      <a href="/abonnement?plan=standard" style="margin-top:auto;text-align:center;background:#F2C14E;color:#251C13;padding:13px;border-radius:10px;font-weight:700;text-decoration:none">S'abonner</a>
+    <div class="sem-phones" aria-label="Captures de l'application Semence">
+      <img src="/img/semence-accueil.jpg" width="540" height="1166" alt="Semence, accueil : les messages de l'église et la série de méditation" loading="lazy">
+      <img src="/img/semence-verset.jpg" width="540" height="1166" alt="Semence : un verset touché dans les notes, Romains 12:1, s'ouvre en Louis Segond" loading="lazy">
+      <img src="/img/semence-quiz.jpg" width="540" height="1166" alt="Semence : une question du quiz sur le message" loading="lazy">
     </div>
-    <div style="background:#ffffff;border:1px solid #e2e8e3;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px">
-      <h3 style="margin:0;font-size:20px">Grande église</h3>
-      <p class="ff" style="margin:0;font-size:40px">25 000 FCFA<span style="font-family:Inter,sans-serif;font-size:15px;color:#6c665b"> /mois</span></p>
-      <p style="margin:0;color:#6c665b;line-height:1.6">100 heures de transcription en ligne par mois, pour plusieurs cultes par semaine.</p>
-      <a href="/abonnement?plan=grande-eglise" style="margin-top:auto;text-align:center;border:1px solid rgba(176,125,10,.4);color:#251C13;padding:13px;border-radius:10px;font-weight:600;text-decoration:none">S'abonner</a>
+  </section>
+
+  <section class="prices" id="tarifs" aria-labelledby="h-tarifs">
+    <h2 class="heading" id="h-tarifs">Tarifs</h2>
+    <p class="context">Sans Internet, Lampe est gratuit. L'abonnement ajoute la transcription en ligne, plus rapide et plus précise. Paiement par Mobile Money ou carte.</p>
+    <div class="records">
+      <table class="plans">
+        <thead><tr><th scope="col">Formule</th><th scope="col">Prix</th><th scope="col">Ce qui est inclus</th><th scope="col"><span class="visually-hidden" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden">Action</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gratuit</th><td class="price">0 FCFA</td><td>Détection des versets sur le PC, sans Internet. 8 Bibles, thèmes, médias, NDI et direct.</td><td><a class="ts-button quiet dl-free" href="/telecharger">Télécharger</a></td></tr>
+          <tr><th scope="row">Standard</th><td class="price">10 000 FCFA <small>par mois</small></td><td>30 heures de transcription en ligne par mois, sur 3 PC. Essai gratuit de 14 jours (5 heures).</td><td><a class="ts-button" href="/abonnement?plan=standard">Essayer Standard</a></td></tr>
+          <tr><th scope="row">Grande église</th><td class="price">25 000 FCFA <small>par mois</small></td><td>100 heures de transcription en ligne par mois, pour plusieurs cultes par semaine.</td><td><a class="ts-button quiet" href="/abonnement?plan=grande-eglise">Choisir Grande église</a></td></tr>
+        </tbody>
+      </table>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FAQ -->
-<section id="faq" style="max-width:820px;margin:0 auto;padding:64px 24px">
-  <h2 class="ff" style="margin:0 0 32px;font-size:44px;font-weight:600;text-align:center">Questions fréquentes</h2>
-  
-    <details style="border-bottom:1px solid #e2e8e3;padding:18px 0">
-      <summary style="display:flex;justify-content:space-between;gap:16px;font-size:17px;font-weight:600"><span>Faut-il Internet pour utiliser Lampe ?</span><span class="plus" style="color:#8A6100;font-size:22px;line-height:1;transition:transform .2s">+</span></summary>
-      <p style="margin:12px 0 0;color:#6c665b;line-height:1.7">Non. La détection des versets fonctionne entièrement sur le PC. Internet ne sert que pour la transcription en ligne (abonnement) et le direct.</p>
-    </details>
-  
-    <details style="border-bottom:1px solid #e2e8e3;padding:18px 0">
-      <summary style="display:flex;justify-content:space-between;gap:16px;font-size:17px;font-weight:600"><span>Lampe comprend-il nos accents ?</span><span class="plus" style="color:#8A6100;font-size:22px;line-height:1;transition:transform .2s">+</span></summary>
-      <p style="margin:12px 0 0;color:#6c665b;line-height:1.7">Oui, c’est la raison d’être de Lampe : un modèle vocal adapté au français et des corrections pour les mots mal entendus. La transcription en ligne est encore plus précise.</p>
-    </details>
-  
-    <details style="border-bottom:1px solid #e2e8e3;padding:18px 0">
-      <summary style="display:flex;justify-content:space-between;gap:16px;font-size:17px;font-weight:600"><span>Quel ordinateur faut-il ?</span><span class="plus" style="color:#8A6100;font-size:22px;line-height:1;transition:transform .2s">+</span></summary>
-      <p style="margin:12px 0 0;color:#6c665b;line-height:1.7">Un PC sous Windows 10 ou 11, ou un Mac (macOS 11 ou plus récent), avec un micro ou une entrée de la table de mixage. Plus le processeur est récent, plus le délai est court.</p>
-    </details>
-  
-    <details style="border-bottom:1px solid #e2e8e3;padding:18px 0">
-      <summary style="display:flex;justify-content:space-between;gap:16px;font-size:17px;font-weight:600"><span>Et si le prédicateur ne donne pas la référence complète ?</span><span class="plus" style="color:#8A6100;font-size:22px;line-height:1;transition:transform .2s">+</span></summary>
-      <p style="margin:12px 0 0;color:#6c665b;line-height:1.7">Lampe propose le verset d’après les mots qui suivent le livre et le chapitre, et suit la lecture d’un verset au suivant.</p>
-    </details>
-  
-    <details style="border-bottom:1px solid #e2e8e3;padding:18px 0">
-      <summary style="display:flex;justify-content:space-between;gap:16px;font-size:17px;font-weight:600"><span>Lampe fonctionne-t-il avec vMix ou OBS ?</span><span class="plus" style="color:#8A6100;font-size:22px;line-height:1;transition:transform .2s">+</span></summary>
-      <p style="margin:12px 0 0;color:#6c665b;line-height:1.7">Oui, grâce à la sortie NDI. Lampe peut aussi diffuser le direct lui-même, sans autre logiciel.</p>
-    </details>
-  
-    <details style="border-bottom:1px solid #e2e8e3;padding:18px 0">
-      <summary style="display:flex;justify-content:space-between;gap:16px;font-size:17px;font-weight:600"><span>Comment payer l’abonnement ?</span><span class="plus" style="color:#8A6100;font-size:22px;line-height:1;transition:transform .2s">+</span></summary>
-      <p style="margin:12px 0 0;color:#6c665b;line-height:1.7">Dans Lampe, en quelques clics : essai gratuit de 14 jours, puis paiement par Mobile Money ou carte. Le code de l’église active jusqu’à 3 PC.</p>
-    </details>
-  
-</section>
+  <section class="faq" id="questions" aria-labelledby="h-faq">
+    <h2 class="heading" id="h-faq">Questions fréquentes</h2>
+    <div class="records">
+      <details><summary>Faut-il Internet pour utiliser Lampe ?</summary><p>Non. La détection des versets fonctionne entièrement sur le PC. Internet sert seulement pour la transcription en ligne (abonnement) et le direct.</p></details>
+      <details><summary>Lampe comprend-il nos accents ?</summary><p>Oui, c'est sa raison d'être : un modèle vocal adapté au français et des corrections pour les mots mal entendus. La transcription en ligne est encore plus précise.</p></details>
+      <details><summary>Quel ordinateur faut-il ?</summary><p>Un PC sous Windows 10 ou 11, ou un Mac avec macOS 11 ou plus récent, avec un micro ou une entrée de la table de mixage. Plus le processeur est récent, plus le délai est court.</p></details>
+      <details><summary>Et si le prédicateur ne donne pas la référence complète ?</summary><p>Lampe propose le verset d'après les mots qui suivent le livre et le chapitre, et suit la lecture d'un verset au suivant.</p></details>
+      <details><summary>Lampe fonctionne-t-il avec vMix ou OBS ?</summary><p>Oui, grâce à la sortie NDI. Lampe peut aussi diffuser le direct lui-même, sans autre logiciel.</p></details>
+      <details><summary>Comment les membres reçoivent-ils les notes ?</summary><p>Avec Semence, l'application gratuite pour iPhone et Android. Dans Lampe, publiez les notes après le culte et affichez le code de l'église à l'écran. Les membres le scannent une fois, puis chaque nouveau message arrive dans l'application.</p></details>
+      <details><summary>Comment payer l'abonnement ?</summary><p>Dans Lampe : essai gratuit de 14 jours, puis paiement par Mobile Money ou carte. Le code de l'église active jusqu'à 3 PC.</p></details>
+    </div>
+  </section>
 
-<!-- FINAL CTA -->
-<section id="telecharger" style="max-width:1200px;margin:0 auto;padding:40px 24px 80px">
-  <div style="background:#ffffff;border:1px solid rgba(176,125,10,.4);border-radius:24px;padding:56px 28px;text-align:center">
-    <h2 class="ff" style="margin:0;font-size:clamp(34px,4.5vw,52px);font-weight:600;line-height:1.1">Que la Parole reste à l'écran.</h2>
-    <p style="margin:16px auto 0;max-width:560px;color:#4a4238;font-size:17px;line-height:1.6">Téléchargez Lampe et essayez-le dimanche prochain. Gratuit hors ligne, pour Windows 10 et 11 et pour Mac.</p>
-    <a href="/telecharger" class="dl dl-win" style="display:inline-block;margin:28px 6px 0;background:#F2C14E;color:#251C13;border:1px solid #F2C14E;padding:16px 28px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger Lampe pour Windows</a>
-    <a href="/telecharger-mac" class="dl dl-mac" style="display:inline-block;margin:28px 6px 0;background:#fff;color:#251C13;border:1px solid rgba(176,125,10,.4);padding:16px 28px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px">Télécharger pour Mac</a>
-    <p style="margin:14px auto 0;max-width:560px;color:#6c665b;font-size:14px;line-height:1.6">Mac (Apple M1–M4 et Intel, macOS 11 ou plus récent) : ouvrez le fichier téléchargé, puis glissez Lampe dans Applications.</p>
-  </div>
-</section>
+  <section class="piece-8" id="telecharger" aria-labelledby="h-fin">
+    <h2 class="heading" id="h-fin">Essayez Lampe dimanche prochain.</h2>
+    <p class="context">Installez-le, choisissez votre Bible et votre fond, branchez le micro et envoyez l'écran au projecteur. Les mises à jour s'installent toutes seules.</p>
+    <div class="action">
+      <a class="ts-button dl-win" href="/telecharger">Télécharger pour Windows</a>
+      <a class="ts-button quiet dl-mac" href="/telecharger-mac">Télécharger pour Mac</a>
+      <p>Sur Mac (Apple M1–M4 et Intel) : ouvrez le fichier téléchargé, puis glissez Lampe dans Applications.</p>
+    </div>
+  </section>
+</main>
 
-<!-- FOOTER -->
-<footer id="contact" style="border-top:1px solid #e2e8e3">
-  <div style="max-width:1200px;margin:0 auto;padding:32px 24px;display:flex;gap:24px;flex-wrap:wrap;align-items:center;font-size:14px;color:#857d70">
-    <img src="/img/lampe-logo.png" alt="Lampe" style="height:22px;width:auto;display:block">
-    <span>« Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. » Psaume 119:105</span>
-    <a href="https://wa.me/2250161630244" target="_blank" rel="noopener" style="margin-left:auto;color:#251C13;font-weight:600;text-decoration:none">WhatsApp : +225 01 61 63 02 44</a>
-    <span>© 2026 Lampe</span>
-  </div>
+<footer id="contact">
+  <img src="/img/lampe-logo.png" alt="Lampe" width="110" height="26">
+  <span>« Ta parole est une lampe à mes pieds, et une lumière sur mon sentier. » Psaume 119:105</span>
+  <a href="https://wa.me/2250161630244" target="_blank" rel="noopener">WhatsApp : +225 01 61 63 02 44</a>
+  <span>© 2026 Lampe</span>
 </footer>
-</div>
 
 <div class="demo-overlay" id="demoOverlay" hidden role="dialog" aria-modal="true" aria-label="Vidéo : comment fonctionne Lampe">
   <button type="button" class="demo-close" id="demoClose" aria-label="Fermer la vidéo">×</button>
   <video id="demoVideo" controls playsinline preload="none"></video>
 </div>
+
 <script>
-// "Comment ça marche": the 9:16 film on phones, the 16:9 film on computers.
+// Opening demo: a sample sermon. Seeking or a mark shows what was heard and what is projected.
+(function () {
+  var M = [
+    { t: 2.2,  ref: 'Jean 3:16', short: 'Jean 3:16', text: 'Car Dieu a tant aimé le monde qu’il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu’il ait la vie éternelle.',
+      said: '« … ouvrons nos Bibles à <mark>Jean 3 16</mark>. »', how: 'Référence complète : affiché tout de suite' },
+    { t: 10.2, ref: 'Romains 8:28', short: 'Rom 8:28', text: 'Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu, de ceux qui sont appelés selon son dessein.',
+      said: '« Lisons <mark>Romains huit vingt-huit</mark>. »', how: 'Nombres dits en toutes lettres' },
+    { t: 16.8, ref: 'Romains 8:29', short: 'Rom 8:29', text: 'Car ceux qu’il a connus d’avance, il les a aussi prédestinés à être semblables à l’image de son Fils, afin que son Fils fût le premier-né entre plusieurs frères.',
+      said: '« <mark>Car ceux qu’il a connus d’avance</mark>… »', how: 'Il continue la lecture : l’écran suit' },
+    { t: 24.5, ref: 'Psaumes 23:2', short: 'Ps 23:2', text: 'Il me fait reposer dans de verts pâturages, Il me dirige près des eaux paisibles.',
+      said: '« Au <mark>Psaume 23</mark>, il dit… <mark>de verts pâturages</mark>. »', how: 'Sans numéro de verset : Lampe le retrouve d’après ses mots' },
+    { t: 38.2, ref: 'Philippiens 4:13', short: 'Phil 4:13', text: 'Je puis tout par celui qui me fortifie.',
+      said: '« Et <mark>Philippiens 4 13</mark> nous dit… »', how: 'Sans « chapitre » ni « verset »' }
+  ];
+  var LEN = 45, seek = document.getElementById('seek'), done = document.getElementById('done'),
+      marks = document.getElementById('marks'), play = document.getElementById('play'), icon = document.getElementById('playIcon'),
+      screen = document.getElementById('screen'), vText = document.getElementById('vText'), vRef = document.getElementById('vRef'),
+      said = document.getElementById('said'), how = document.getElementById('how'),
+      reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, cur = 0, raf = 0, last = 0, playing = false;
+  M.forEach(function (m, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.style.left = (m.t / LEN * 100) + '%';
+    b.innerHTML = '<span>' + m.ref + '</span>';
+    b.setAttribute('aria-label', 'Aller à ' + m.ref);
+    b.addEventListener('click', function () { stop(); go(m.t); });
+    marks.appendChild(b); m.btn = b;
+  });
+  function fitMarks() { marks.classList.toggle('narrow', marks.clientWidth < 620); }
+  function show(i) {
+    if (i === cur) return; cur = i; var m = M[i];
+    function put() { vText.textContent = m.text; vRef.textContent = m.ref; said.innerHTML = m.said; how.textContent = m.how; screen.classList.remove('swap'); }
+    M.forEach(function (x, j) { x.btn.setAttribute('aria-pressed', j === i); });
+    if (reduce) put(); else { screen.classList.add('swap'); setTimeout(put, 260); }
+  }
+  function go(t) {
+    t = Math.max(0, Math.min(LEN, t)); seek.value = t; done.style.width = (t / LEN * 100) + '%';
+    seek.setAttribute('aria-valuetext', Math.round(t) + ' minutes');
+    var i = 0; M.forEach(function (m, j) { if (t >= m.t - 0.01) i = j; }); show(i);
+  }
+  function tick(now) { var dt = (now - last) / 1000; last = now; var t = +seek.value + dt * 1.6; if (t >= LEN) t = 0; go(t); raf = requestAnimationFrame(tick); }
+  function start() { if (playing) return; playing = true; play.setAttribute('aria-label', 'Mettre en pause'); icon.setAttribute('d', 'M5 3h3.5v14H5zM11.5 3H15v14h-3.5z'); last = performance.now(); raf = requestAnimationFrame(tick); }
+  function stop() { playing = false; cancelAnimationFrame(raf); play.setAttribute('aria-label', "Lire l'exemple"); icon.setAttribute('d', 'M5 3l12 7-12 7z'); }
+  play.addEventListener('click', function () { playing ? stop() : start(); });
+  seek.addEventListener('input', function () { stop(); go(+seek.value); });
+  M[0].btn.setAttribute('aria-pressed', 'true'); go(+seek.value); fitMarks();
+  window.addEventListener('resize', fitMarks);
+})();
+</script>
+<script>
+// "Voir la vidéo": the 9:16 film on phones, the 16:9 film on computers.
 (function () {
   var ov = document.getElementById('demoOverlay'), v = document.getElementById('demoVideo'), last = null;
   function phone() { return window.matchMedia('(max-width: 767px)').matches || (window.matchMedia('(orientation: portrait)').matches && window.matchMedia('(max-width: 1024px)').matches); }
@@ -404,27 +288,15 @@ html,body{overflow-x:clip}
 })();
 </script>
 <script>
-// Phone menu: the links fold into a button and drop down when it is tapped.
+// On a Mac, the Mac button comes first and takes the gold colour.
 (function () {
-  var b = document.getElementById('tbMenu'), n = document.getElementById('tbNav');
-  function set(open) { n.classList.toggle('open', open); b.setAttribute('aria-expanded', open); }
-  b.addEventListener('click', function (e) { e.stopPropagation(); set(!n.classList.contains('open')); });
-  n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-  document.addEventListener('click', function (e) { if (!n.contains(e.target)) set(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-})();
-</script>
-<script>
-// On a Mac, the Mac button comes first and is highlighted.
-(function () {
-  var mac = /Mac/i.test(navigator.platform || '') || /Macintosh/i.test(navigator.userAgent || '');
-  if (!mac || /iPhone|iPad/i.test(navigator.userAgent || '')) return;
+  var ua = navigator.userAgent || '';
+  if (!(/Mac/i.test(navigator.platform || '') || /Macintosh/i.test(ua)) || /iPhone|iPad/i.test(ua)) return;
   document.querySelectorAll('.dl-mac').forEach(function (m) {
     var w = m.parentNode.querySelector('.dl-win'); if (!w) return;
-    var ms = m.getAttribute('style'), ws = w.getAttribute('style');
-    m.setAttribute('style', ms.replace('background:#fff;color:#251C13;border:1px solid rgba(176,125,10,.4)', 'background:#F2C14E;color:#251C13;border:1px solid #F2C14E')); w.setAttribute('style', ws.replace('background:#F2C14E;color:#251C13;border:1px solid #F2C14E', 'background:#fff;color:#251C13;border:1px solid rgba(176,125,10,.4)'));
-    m.parentNode.insertBefore(m, w);
+    m.classList.remove('quiet'); w.classList.add('quiet'); m.parentNode.insertBefore(m, w);
   });
+  var f = document.querySelector('.dl-free'); if (f) f.href = '/telecharger-mac';
 })();
 </script>
 </body>

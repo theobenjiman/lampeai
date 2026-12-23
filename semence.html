@@ -1,56 +1,181 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><meta name="theme-color" content="#e6f1ed"><title>Semence — les notes du message sur votre téléphone</title><meta name="description" content="Semence : les notes de la prédication, les versets, un quiz et une méditation, sur votre téléphone."><style>body{margin:0;background:#e9f3ee;font-family:Inter,system-ui,sans-serif;color:#251C13}
-.space{min-height:100vh;background:radial-gradient(900px 600px at 85% 0%,rgba(242,193,78,.16),transparent 70%),radial-gradient(1000px 800px at 0% 40%,rgba(255,255,255,.55),transparent 70%),linear-gradient(160deg,#e3f0eb 0%,#e9f3ee 40%,#f4f5ec 75%,#fdf9ee 100%)}
-.ff{font-family:'Fraunces',Georgia,serif}
-a{color:#8A6100}
-header{max-width:1100px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
-main{max-width:760px;margin:0 auto;padding:16px 24px 80px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 10px;font-weight:600}
-.lead{color:#4a4238;font-size:17px;line-height:1.6;margin:0 0 28px}
-.card{background:#fff;border:1px solid #d9e2dc;border-radius:20px;padding:28px;box-shadow:0 24px 60px rgba(37,28,19,.08)}
-label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
-input,select{width:100%;box-sizing:border-box;font:inherit;padding:12px 14px;border:1px solid #cfd9d2;border-radius:10px;background:#fff;color:#251C13}
-input:focus,select:focus{outline:2px solid #F2C14E;outline-offset:1px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.full{grid-column:1/-1}
-.btn{display:inline-block;background:#F2C14E;color:#251C13;border:0;border-radius:12px;padding:15px 24px;font:700 16px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
-.btn[disabled]{opacity:.6;cursor:wait}
-.tabs{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
-.tabs button{font:600 14px Inter,system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #d9e2dc;background:#fff;color:#4a4238;cursor:pointer}
-.tabs button[aria-selected=true]{background:#251C13;color:#fdf9ee;border-color:#251C13}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.plan{border:2px solid #e2e8e3;border-radius:14px;padding:16px;cursor:pointer;display:block}
-.plan:has(input:checked){border-color:#F2C14E;background:#fffaf0}
-.plan input{width:auto;margin:0 8px 0 0}
-.muted{color:#6c665b;font-size:14px;line-height:1.6}
-.err{color:#b3261e;font-weight:600;margin:14px 0 0}
-.total{font-size:22px;font-weight:700}
-.code{font:700 30px ui-monospace,Consolas,monospace;letter-spacing:.06em;background:#fbf1d4;border:1px dashed #d8a93a;border-radius:12px;padding:14px 18px;display:inline-block;user-select:all}
-[hidden]{display:none!important}
-@media (max-width:640px){.grid,.plans{grid-template-columns:1fr}}</style></head><body><div class="space"><header><a href="/" aria-label="Lampe, accueil"><img src="/img/lampe-logo.png" alt="Lampe" style="height:30px;width:auto;display:block"></a><a href="https://wa.me/2250161630244" style="color:#251C13;font-weight:600;text-decoration:none;font-size:15px">Aide WhatsApp</a></header>
-<style>.store{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 6px}.store .btn{display:flex;align-items:center;gap:10px}.ghost{background:#fff;border:1px solid #d9e2dc}
-.steps{margin:18px 0 0;padding-left:20px;color:#4a4238;line-height:1.7}</style></head><body><div class="space"><header><a href="/" aria-label="Lampe, accueil"><img src="/img/lampe-logo.png" alt="Lampe" style="height:30px;width:auto;display:block"></a><a href="https://wa.me/2250161630244" style="color:#251C13;font-weight:600;text-decoration:none;font-size:15px">Aide WhatsApp</a></header>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semence — le message de dimanche sur votre téléphone</title>
+<meta name="description" content="Semence : les notes de la prédication, les versets, un quiz et une méditation pour la semaine, sur votre téléphone. Gratuit.">
+<link rel="icon" type="image/png" href="/img/semence-icone.png">
+<meta property="og:title" content="Semence — le message de dimanche sur votre téléphone">
+<meta property="og:image" content="https://lampeai.app/img/semence-icone.png">
+<meta name="theme-color" content="#2a1f14">
+<link rel="stylesheet" href="/css/font.css">
+<style>
+:root { --brown: #2a1f14; --brown-2: #120d08; --cream: #fdf6e6; --soft: #e6dac4; --dim: #bfb29b; --gold: #F2C14E; --paper: #ffffff; --ink: #251C13; --ink-2: #4a4238; --ink-3: #6a6357; --line: #e3dfd8; --side: clamp(1.25rem, 5vw, 6rem); }
+* { box-sizing: border-box; min-width: 0; }
+html { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 "Public Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-inline-size: 100%; block-size: auto; }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.ts-button { display: inline-flex; align-items: center; justify-content: center; position: relative; isolation: isolate; min-block-size: 3.125em; padding: .78em 1.35em; border: 0; border-radius: .65em; background: none; color: var(--ink); font: inherit; font-weight: 650; line-height: 1.2; text-decoration: none; text-align: center; cursor: pointer; }
+.ts-button::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--gold); box-shadow: inset 0 .11em .08em -.04em rgb(255 255 255 / .45), inset 0 -.16em .1em -.04em rgb(0 0 0 / .16), 0 .13em .24em rgb(0 0 0 / .12); transition: transform 230ms cubic-bezier(.23,1,.32,1); }
+.ts-button:hover::before { transform: translateY(-1px); }
+.ts-button:active::before { transform: translateY(1px); transition-duration: 90ms; }
+.ts-button.line { color: var(--ink); }
+.ts-button.line::before { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+</style>
+</head>
+<body>
+
+<style>
+.top { background: var(--brown); color: var(--cream); padding: clamp(1rem, 2.5vw, 2rem) var(--side) clamp(3rem, 7vw, 6rem); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: .7rem; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.brand img { inline-size: 40px; block-size: 40px; border-radius: 10px; }
+.bar a.help { display: inline-flex; align-items: center; min-block-size: 44px; font-weight: 600; color: var(--soft); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) min(30%, 300px); gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-block-start: clamp(2rem, 6vw, 5rem); }
+.hero h1 { font-size: clamp(2.1rem, 4.3vw, 4rem); line-height: 1.04; font-weight: 650; letter-spacing: -.012em; text-wrap: balance; }
+.hero .lead { margin-block-start: 1.1rem; font-size: clamp(1.125rem, 1.5vw, 1.4rem); line-height: 1.45; color: var(--soft); max-inline-size: 36ch; }
+.code { margin-block-start: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding: 1rem 1.25rem; border-radius: 14px; background: rgb(242 193 78 / .12); box-shadow: inset 0 0 0 1px rgb(242 193 78 / .45); max-inline-size: 34rem; }
+.code p { font-size: 1rem; color: var(--soft); }
+.code strong { font-size: clamp(1.6rem, 3.6vw, 2.1rem); font-weight: 750; line-height: 1; letter-spacing: .06em; font-variant-numeric: tabular-nums; color: var(--gold); user-select: all; }
+.code button { min-block-size: 44px; padding: .5rem 1rem; border-radius: 10px; border: 1px solid rgb(255 255 255 / .35); background: none; color: var(--cream); font: inherit; font-weight: 600; cursor: pointer; }
+.get { margin-block-start: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.get .ts-button { max-inline-size: 100%; }
+.get .soon { flex-basis: 100%; color: var(--dim); font-size: .9375rem; }
+.top .ts-button.line { color: var(--cream); }
+.top .ts-button.line::before { background: transparent; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4); }
+.hero .phone { justify-self: center; inline-size: min(100%, 300px); border-radius: 30px; border: 8px solid var(--brown-2); box-shadow: 0 40px 80px rgb(0 0 0 / .4); }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .get .ts-button { inline-size: 100%; }
+  .hero .phone { inline-size: min(72%, 260px); border-width: 6px; border-radius: 24px; }
+}
+</style>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="/semence"><img src="/img/semence-icone.png" alt="" width="40" height="40">Semence</a>
+    <a class="help" href="https://wa.me/2250161630244">Aide sur WhatsApp</a>
+  </div>
+  <div class="hero">
+    <div>
+      <h1>Le message de dimanche, sur votre téléphone.</h1>
+      <p class="lead">Les notes de la prédication, les versets, un quiz et une méditation pour la semaine. Gratuit.</p>
+      <div class="code" id="codeBox" hidden>
+        <p>Code de votre église :</p>
+        <strong id="code"></strong>
+        <button type="button" id="copy">Copier le code</button>
+      </div>
+      <div class="get">
+        <a class="ts-button" href="/telecharger-semence">Télécharger pour Android</a>
+        <a class="ts-button line" href="https://apps.apple.com/app/id6850327271">Télécharger sur l'App Store</a>
+        <p class="soon">Sur Android, autorisez l'installation depuis votre navigateur si le téléphone le demande.</p>
+      </div>
+    </div>
+    <img class="phone" src="/img/semence-verset.jpg" width="540" height="1166" alt="Semence : dans les notes du message, Romains 12:1 s'ouvre quand on le touche">
+  </div>
+</header>
+
 <main>
-<div class="card">
-  <img src="/img/semence-icone.png" alt="" width="72" height="72" style="border-radius:18px;display:block;margin:0 0 18px">
-  <h1 class="ff">Semence</h1>
-  <p class="lead">Les notes du message de dimanche sur votre téléphone : les versets, un quiz, une méditation de quelques jours, vos propres notes, et un assistant pour poser vos questions sur le message.</p>
-  <div id="codeBox" hidden>
-    <p class="muted" style="margin:0 0 8px">Code de votre église — à entrer dans Semence</p>
-    <p style="margin:0 0 6px"><span class="code" id="code"></span></p>
-  </div>
-  <div class="store">
-    <a class="btn" href="/telecharger-semence">Télécharger pour Android</a>
-    <a class="btn ghost" href="https://apps.apple.com/app/id6850327271">Télécharger sur l'App Store (iPhone)</a>
-  </div>
-  <ol class="steps">
-    <li>Installez Semence et ouvrez-la.</li>
-    <li>Touchez <b>Rejoindre mon église</b>, puis scannez le code QR affiché à l'écran ou tapez le code de l'église.</li>
-    <li>Après chaque culte, les notes du message arrivent dans l'application.</li>
-  </ol>
-  <p class="muted" style="margin-top:18px">Sur Android, autorisez l'installation depuis votre navigateur si le téléphone le demande. Semence est gratuite ; Semence Plus (1 000 FCFA par mois) donne plus de questions, de Beam et d'enregistrements.</p>
-  <p class="muted"><a href="/semence/confidentialite">Politique de confidentialité</a> · Aide : <a href="https://wa.me/2250161630244">WhatsApp +225 01 61 63 02 44</a></p>
-  <p class="muted">Vous êtes une église ? <a href="/">Découvrez Lampe</a> : il affiche les versets pendant la prédication et publie les notes dans Semence.</p>
-</div>
-</main></div>
-<script>const c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length===6){document.getElementById('code').textContent=c;document.getElementById('codeBox').hidden=false;}</script>
-</body></html>
+<style>
+section { padding: clamp(3.5rem, 8vw, 7rem) var(--side) 0; }
+section h2 { font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; max-inline-size: 22ch; }
+.join { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+.join ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.join li { counter-increment: s; display: grid; grid-template-columns: 2.25rem 1fr; gap: .9rem; padding: 1.1rem 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+.join li:last-child { border-bottom: 1px solid var(--line); }
+.join li::before { content: counter(s); inline-size: 2.25rem; block-size: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--brown); color: var(--gold); font-weight: 700; }
+.join li b { color: var(--ink); }
+.inside .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: start; column-gap: clamp(2rem, 8vw, 8rem); gap: clamp(1rem, 3vw, 3rem); margin-block-start: clamp(1.75rem, 4vw, 3rem); align-items: start; }
+.inside figure { margin: 0; }
+.inside figure img { inline-size: min(100%, 300px); border-radius: 24px; border: 6px solid var(--brown-2); box-shadow: 0 24px 50px rgb(37 28 19 / .18); }
+.inside figcaption { margin-block-start: 1rem; max-inline-size: 30ch; color: var(--ink-2); }
+.inside figcaption b { display: block; color: var(--ink); font-size: 1.125rem; margin-block-end: .2rem; }
+.inside figure:nth-child(2) { margin-block-start: 3rem; }
+.plus { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: start; }
+.plus p { color: var(--ink-2); max-inline-size: 52ch; }
+.plus p + p { margin-block-start: .9rem; }
+.plus p strong { color: var(--ink); }
+.church { margin: clamp(3.5rem, 8vw, 7rem) var(--side) 0; padding: clamp(2rem, 5vw, 3.5rem); border-radius: 20px; background: #f6f4f0; box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; }
+.church h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.15; max-inline-size: 30ch; }
+.church p { margin-block-start: .6rem; color: var(--ink-2); max-inline-size: 52ch; }
+@media (max-width: 760px) {
+  .join, .plus { grid-template-columns: 1fr; }
+  .inside .shots { grid-template-columns: 1fr; gap: 2.5rem; }
+  .inside figure { display: grid; grid-template-columns: 42% 1fr; gap: 1.1rem; align-items: center; }
+  .inside figure:nth-child(2) { margin-block-start: 0; }
+  .inside figure img { border-width: 4px; border-radius: 16px; }
+  .inside figcaption { margin: 0; }
+  .church .ts-button { inline-size: 100%; }
+}
+</style>
+
+  <section class="join" aria-labelledby="h-join">
+    <h2 id="h-join">Rejoindre votre église</h2>
+    <ol>
+      <li><span>Installez Semence et ouvrez-la.</span></li>
+      <li><span>Touchez <b>Rejoindre mon église</b>, puis scannez le code QR affiché à l'écran pendant le culte, ou tapez le code de l'église.</span></li>
+      <li><span>Après chaque culte, les notes du message arrivent dans l'application.</span></li>
+    </ol>
+  </section>
+
+  <section class="inside" aria-labelledby="h-inside">
+    <h2 id="h-inside">Ce que vous trouvez dans Semence</h2>
+    <div class="shots">
+      <figure><img src="/img/semence-accueil.jpg" width="540" height="1166" alt="Accueil de Semence : les messages de l'église et la série de méditation" loading="lazy"><figcaption><b>Tous les messages</b>Chaque prédication de votre église, avec son résumé et ses points, rangée par série. Touchez un verset pour le lire ou le partager.</figcaption></figure>
+      <figure><img src="/img/semence-quiz.jpg" width="540" height="1166" alt="Une question du quiz sur le message" loading="lazy"><figcaption><b>Toute la semaine</b>Un quiz pour retenir l'essentiel, une méditation de quelques jours, vos propres notes, et un assistant pour poser vos questions sur le message.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="plus" aria-labelledby="h-plus">
+    <h2 id="h-plus">Semence est gratuite</h2>
+    <div>
+      <p>Les notes, les versets, le quiz, la méditation et vos notes écrites ne coûtent rien.</p>
+      <p>Sur Android, <strong>Semence Plus</strong> (1 000 FCFA par mois) donne plus de questions, de Beam et d'enregistrements.</p>
+    </div>
+  </section>
+
+  <aside class="church" aria-labelledby="h-church">
+    <div>
+      <h2 id="h-church">Vous êtes une église ?</h2>
+      <p>Lampe affiche les versets pendant la prédication, puis publie les notes du message dans Semence pour vos membres.</p>
+    </div>
+    <a class="ts-button line" href="/">Découvrir Lampe</a>
+  </aside>
+</main>
+
+<style>
+footer { margin-block-start: clamp(3.5rem, 8vw, 7rem); padding: 1.5rem var(--side) 2.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: center; justify-content: space-between; color: var(--ink-3); font-size: .9375rem; }
+footer .by { display: flex; align-items: center; gap: .6rem; }
+footer .by img { block-size: 22px; inline-size: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+footer nav a { display: inline-flex; align-items: center; min-block-size: 44px; }
+</style>
+<footer>
+  <a class="by" href="/" aria-label="Semence est faite par Lampe">Faite par <img src="/img/lampe-logo.png" alt="Lampe" width="93" height="22"></a>
+  <nav aria-label="Pied de page">
+    <a href="/semence/confidentialite">Politique de confidentialité</a>
+    <a href="https://wa.me/2250161630244">WhatsApp : +225 01 61 63 02 44</a>
+  </nav>
+</footer>
+
+<script>
+{
+  const c = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const box = document.getElementById('codeBox'), copy = document.getElementById('copy');
+  if (c.length === 6) {
+    document.getElementById('code').textContent = c;
+    box.hidden = false;
+    copy.addEventListener('click', () => {
+      const done = () => { copy.textContent = 'Code copié'; setTimeout(() => { copy.textContent = 'Copier le code'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(c).then(done, () => { copy.textContent = 'Sélectionnez le code'; });
+    });
+  }
+}
+</script>
+</body>
+</html>
