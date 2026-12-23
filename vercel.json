@@ -8,7 +8,7 @@
     },
     {
       "source": "/telecharger-mac",
-      "destination": "https://github.com/theobenjiman/lampeai/releases/latest/download/Lampe-mac.zip",
+      "destination": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.25/Lampe-mac.zip",
       "permanent": false
     },
     {
