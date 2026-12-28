@@ -1,16 +1,16 @@
 {
-  "version": "0.9.27",
+  "version": "0.9.28",
   "electron": "33.2.1",
-  "notes": "Semence : publiez les notes du message sur le téléphone des fidèles, et affichez le code de l'église à l'écran.",
-  "date": "2026-12-21",
+  "notes": "Statistiques anonymes, une fois par semaine, à désactiver dans les Réglages. Aucun nom, aucun son.",
+  "date": "2026-12-27",
   "full": {
-    "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.27/Lampe-Setup.exe",
-    "size": 148407131,
-    "sha256": "0fe1f63abd1aea69a08535161f9b70099a7d61550b90568cd8fa13cbfa3a987e"
+    "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.28/Lampe-Setup.exe",
+    "size": 148375322,
+    "sha256": "663376e42359abd333efa373dcb96c50cc2a95b5d6fdbf824e3e82233b648551"
   },
   "patch": {
-    "url": "Lampe-MiseAJour-0.9.27.exe",
-    "size": 15355409,
-    "sha256": "4f489f76ec85ce3272921dde23a10cdfa4045e1b37e23e1ef1efd5402d342d57"
+    "url": "Lampe-MiseAJour-0.9.28.exe",
+    "size": 15354290,
+    "sha256": "4c3b09250691f08db9bf47e8e8f55920e1653f7076fe49ed65914ef8bb8bba91"
   }
 }
