@@ -62,7 +62,7 @@ async function tick() {
       $('msg').textContent = j.church + ' · ' + (PLAN[j.plan] || j.plan) + ' · actif jusqu\u2019au ' + dateFr(j.period_end) + '.';
       $('code').textContent = j.code; $('ok').hidden = false; try { localStorage.removeItem('lampePay'); } catch {} return;
     }
-    if (j.state === 'failed') { $('h').textContent = 'Le paiement n\u2019a pas abouti'; $('msg').textContent = 'Aucun montant n\u2019a été pris en compte. Vous pouvez réessayer.'; $('retry').hidden = false; return; }
+    if (j.state === 'failed') { try { const k = JSON.parse(localStorage.getItem('lampePay') || '{}').key; if (k) $('retry').firstElementChild.href = '/fondateur?k=' + encodeURIComponent(k); } catch {} $('h').textContent = 'Le paiement n\u2019a pas abouti'; $('msg').textContent = 'Aucun montant n\u2019a été pris en compte. Vous pouvez réessayer.'; $('retry').hidden = false; return; }
     if (!r.ok) throw new Error(j.error);
   } catch {}
   if (++tries > 90) { $('h').textContent = 'Toujours en attente'; $('msg').textContent = 'Si vous avez payé, l\u2019abonnement s\u2019activera tout seul dans quelques minutes. Gardez cette page ouverte ou écrivez-nous sur WhatsApp.'; return; }
