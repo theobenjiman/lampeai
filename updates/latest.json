@@ -12,5 +12,10 @@
     "url": "Lampe-MiseAJour-0.9.28.exe",
     "size": 15354290,
     "sha256": "4c3b09250691f08db9bf47e8e8f55920e1653f7076fe49ed65914ef8bb8bba91"
+  },
+  "mac": {
+    "url": "https://github.com/theobenjiman/lampeai/releases/download/v0.9.28/Lampe-mac.zip",
+    "size": 249430598,
+    "sha256": "c2b2e8ad50a77d2b22443c87206b358285e5c1b51ae4435cbc2b1b422c9d50d4"
   }
 }
