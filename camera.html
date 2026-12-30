@@ -1,0 +1,72 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Caméra pour Lampe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#14110d"><meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#14110d;color:#f3ebdd;font:18px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:#14110d}
+h1{font-size:28px;line-height:1.15;margin:0}p{margin:0;max-width:26em;color:#cfc3b0}
+button{font:inherit;border:0;border-radius:16px;min-height:54px;padding:12px 22px;cursor:pointer}#go{background:#f2c14e;color:#251c13;font-weight:750;font-size:22px;padding:18px 44px}
+#ui{position:fixed;inset:0;pointer-events:none;border:8px solid transparent;transition:border-color .2s}#ui.air{border-color:#e5402c}#ui.next{border-color:#38a869}
+#state{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#000b;padding:8px 18px;border-radius:99px;font-weight:650;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}.air #state{background:#e5402c;color:#fff;font-size:22px}.next #state{background:#1f7f4b;color:#fff}
+#help{position:absolute;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));margin:0 auto;background:#000c;color:#fff;border-radius:14px;padding:12px 16px;text-align:center}
+#bar{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;pointer-events:auto}#bar button{background:#000b;color:#fff;border:1px solid #fff5}
+[hidden]{display:none!important}
+</style></head><body>
+<video id="v" autoplay muted playsinline></video>
+<div id="ui" hidden><div id="state" role="status">Connexion…</div><p id="help" hidden></p><div id="bar"><button id="flip">Changer de caméra</button><button id="stop">Arrêter</button></div></div>
+<div id="home"><h1 id="t">Ce téléphone devient une caméra</h1><p id="msg">Restez sur le même Wi-Fi que l'ordinateur, tenez le téléphone à l'horizontale et branchez-le sur son chargeur.</p><button id="go">Démarrer</button></div>
+<script>{
+const $=i=>document.getElementById(i),API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://127.0.0.1:8000':'https://wpfvcodpibtnntijntew.supabase.co/functions/v1/lampe-camera';
+let room=location.hash.slice(1).toLowerCase(),stream=null,face='environment',on=false,after=0,lock=null,since=0,tried=false,wakeT=0;const links=new Map();
+const ok=()=>/^[a-z2-7]{20}$/.test(room);
+function home(t,m,b){$('t').textContent=t;$('msg').textContent=m;$('go').hidden=!b;$('home').hidden=false;$('ui').hidden=true}
+if(!ok())home('Scannez le code de Lampe','Dans Lampe, ouvrez la Régie, puis « Ajouter une source » et « Téléphone ». Scannez ensuite le code affiché avec l’appareil photo de ce téléphone.',false);
+addEventListener('hashchange',()=>location.reload());
+const post=(dst,key,body)=>fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({room,dst,key,body})}).then(r=>{if(!r.ok)throw new Error(r.status)});
+async function camera(){
+ const old=stream;if(old)old.getTracks().forEach(t=>{t.onended=null;t.stop()});
+ stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:face},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}});
+ const t=stream.getVideoTracks()[0];try{t.contentHint='motion'}catch{}
+ t.onended=()=>{if(on)camera().catch(()=>finish('La caméra s’est arrêtée','Touchez « Démarrer » pour reprendre.'))};
+ $('v').srcObject=stream;$('v').style.transform=face==='user'?'scaleX(-1)':'';
+ for(const l of links.values()){const s=l.pc.getSenders().find(s=>s.track&&s.track.kind==='video')||l.sender;if(s)s.replaceTrack(t).catch(()=>{})}
+}
+async function awake(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
+function drop(v){const l=links.get(v);if(!l)return;links.delete(v);clearTimeout(l.t);try{l.pc.close()}catch{}show()}
+function show(){
+ if(!on)return;const up=[...links.values()].filter(l=>l.up),air=up.some(l=>l.tally==='air'),next=up.some(l=>l.tally==='next');
+ $('ui').className=air?'air':next?'next':'';$('state').textContent=!up.length?(tried?'Reconnexion…':'Connexion à Lampe…'):air?'À L’ANTENNE':next?'Prêt à passer':'Connecté à Lampe';
+ let h='';if(up.length){since=0;if(innerHeight>innerWidth&&!up.some(l=>l.v.endsWith('-v')))h='Tournez le téléphone à l’horizontale.'}
+ else{since=since||Date.now();if(Date.now()-since>15000)h='Pas encore de connexion. Vérifiez que Lampe est ouvert et que ce téléphone est sur le même Wi-Fi que l’ordinateur.'}
+ $('help').textContent=h;$('help').hidden=!h}
+const gathered=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})});
+async function call(v){
+ const was=links.get(v);if(was&&(was.up||Date.now()-was.at<9000))return;drop(v);
+ const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]}),l={v,pc,at:Date.now(),up:false,s:Math.random().toString(36).slice(2,12)};links.set(v,l);
+ const t=stream.getVideoTracks()[0],tr=pc.addTransceiver(t,{direction:'sendonly',streams:[stream]});l.sender=tr.sender;
+ try{const c=RTCRtpSender.getCapabilities('video').codecs,h=c.filter(x=>/h264/i.test(x.mimeType));if(h.length)tr.setCodecPreferences([...h,...c.filter(x=>!h.includes(x))])}catch{}
+ const dc=pc.createDataChannel('lampe');dc.onmessage=e=>{l.tally=String(e.data);show()};l.dc=dc;
+ pc.onconnectionstatechange=()=>{if(links.get(v)!==l)return;clearTimeout(l.t);const c=pc.connectionState;
+  if(c==='connected'){l.up=tried=true;const p=l.sender.getParameters();if(p.encodings&&p.encodings[0]){p.encodings[0].maxBitrate=4e6;p.degradationPreference='balanced';l.sender.setParameters(p).catch(()=>{})}show()}
+  else if(c==='failed'||c==='closed')drop(v);else if(c==='disconnected')l.t=setTimeout(()=>drop(v),4000)};
+ await pc.setLocalDescription(await pc.createOffer());await gathered(pc);if(links.get(v)!==l)return;
+ await post(v,'offer',{s:l.s,sdp:pc.localDescription.sdp})}
+async function poll(){
+ if(!on)return;
+ try{const r=await fetch(`${API}?room=${room}&dst=phone&after=${after}`);const{notes=[]}=await r.json();
+  for(const n of notes){after=Math.max(after,n.id);let b;try{b=JSON.parse(n.body)}catch{continue}
+   if(b&&b.t==='want'&&/^v-[a-z0-9-]{4,30}$/.test(b.v)&&n.age<12)call(b.v).catch(()=>drop(b.v));
+   if(b&&b.t==='answer'){const l=links.get(b.v);if(l&&l.s===b.s&&l.pc.signalingState==='have-local-offer')l.pc.setRemoteDescription({type:'answer',sdp:b.sdp}).catch(()=>drop(b.v))}}}catch{}
+ show();setTimeout(poll,[...links.values()].some(l=>l.up)?6000:1500)}
+function finish(t,m){on=false;for(const l of links.values())try{l.dc.send('bye')}catch{};for(const v of[...links.keys()])drop(v);if(stream)stream.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null;if(lock)lock.release().catch(()=>{});home(t,m,true)}
+$('go').onclick=async()=>{
+ $('go').disabled=true;
+ try{if(!navigator.mediaDevices)throw new Error('old');await camera();on=true;after=0;since=0;$('home').hidden=true;$('ui').hidden=false;awake();show();poll()}
+ catch(e){home(e.name==='NotAllowedError'?'Autorisez la caméra':'La caméra ne démarre pas',e.name==='NotAllowedError'?'Le téléphone a refusé l’accès à la caméra. Autorisez-la dans les réglages du navigateur pour lampeai.app, puis recommencez.':e.message==='old'?'Ouvrez ce lien dans Chrome (Android) ou Safari (iPhone).':'Fermez les autres applications qui utilisent la caméra, puis recommencez.',true)}
+ $('go').disabled=false};
+$('flip').onclick=()=>{face=face==='user'?'environment':'user';camera().catch(()=>{face=face==='user'?'environment':'user';camera().catch(()=>{})})};
+$('stop').onclick=()=>finish('Caméra arrêtée','Touchez « Démarrer » pour reprendre.');
+addEventListener('resize',show);addEventListener('pagehide',()=>{for(const l of links.values())try{l.dc.send('bye')}catch{}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&on){awake();const t=stream&&stream.getVideoTracks()[0];if(!t||t.readyState!=='live'||t.muted)camera().catch(()=>{})}});
+}</script></body></html>
